@@ -134,12 +134,12 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 4. Open the **Mac Remote** app, click **Start Server** and note the 4-digit PIN on the screen.
 
 ### 📱 iOS (iPhone & iPad Client)
-1. Install the Mac Remote app from the App Store or TestFlight.
+1. Install the Mac Remote app from the [App Store](https://apps.apple.com/tr/app/desktop-remote/id6812348430).
 2. Make sure your device is on the same Wi-Fi network as your Mac (or enter the WAN remote address shown by your Mac / scan the QR code on screen).
 3. Select your automatically discovered Mac (or connect manually / via QR), enter the 4-digit PIN and connect.
 
 ### 🤖 Android (Client)
-1. Download `MacRemote-Android-v1.5.0.apk` from the [Releases](https://github.com/ibrahimtemur/mac-remote/releases/latest) page, or install the app from the Google Play Store.
+1. Install the Mac Remote app from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
 2. Open the **Mac Remote** app, select your Mac (or scan the QR code), enter the PIN and connect.
 
 ---

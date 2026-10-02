@@ -134,12 +134,12 @@
 4. **Mac Remote** uygulamasını açın, **Sunucuyu Başlat** butonuna tıklayın ve ekrandaki 4 haneli PIN'i not edin.
 
 ### 📱 iOS (iPhone & iPad İstemcisi)
-1. Mac Remote uygulamasını App Store veya TestFlight üzerinden yükleyin.
+1. Mac Remote uygulamasını doğrudan [App Store](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr) üzerinden yükleyin.
 2. Cihazınızın Mac'inizle aynı Wi-Fi ağına bağlı olduğundan emin olun (veya Mac'inizin gösterdiği WAN uzak adresini girin / ekrandaki QR kodu taratın).
 3. Otomatik bulunan Mac'inizi seçin (veya manuel bağlantı / QR ile bağlanın), 4 haneli PIN'i girip bağlanın.
 
 ### 🤖 Android (İstemci)
-1. [Sürümler](https://github.com/ibrahimtemur/mac-remote/releases/latest) sayfasından `MacRemote-Android-v1.5.0.apk` dosyasını veya Google Play Store üzerinden uygulamayı yükleyin.
+1. Mac Remote uygulamasını doğrudan [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote) üzerinden yükleyin.
 2. **Mac Remote** uygulamasını açın, Mac'inizi seçin (veya QR kodu tarayın), PIN'i girip bağlanın.
 
 ---
