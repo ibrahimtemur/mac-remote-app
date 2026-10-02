@@ -14,6 +14,9 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iOS%20%7C%20Android-black?style=for-the-badge&logo=apple)](https://github.com/ibrahimtemur/mac-remote)
 [![Wiki Dokümantasyonu](https://img.shields.io/badge/Dokümantasyon-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote/wiki)
 
+[![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
+[![Download on the App Store](https://img.shields.io/badge/App_Store-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr)
+
 <br/>
 
 **iPhone, iPad veya Android** cihazınızı; hem Yerel Wi-Fi (LAN) hem de İnternet (WAN) üzerinden macOS için yüksek hassasiyetli, donanım düzeyinde bir kablosuz trackpad'e, medya kumandasına, klavyeye ve kristal netliğinde canlı ekran yansıtıcısına dönüştürün.
