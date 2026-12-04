@@ -15,13 +15,13 @@
 [![Documentation Wiki](https://img.shields.io/badge/Documentation-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
-[![Download on the App Store](https://img.shields.io/badge/App_Store-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr)
+[![Download on the App Store](https://img.shields.io/badge/App_Store-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/desktop-remote/id6812348430)
 
 <br/>
 
 Turn your **iPhone, iPad or Android** device into a high-precision, hardware-level wireless trackpad, media remote, keyboard and crystal-clear live screen mirror for macOS, over both local Wi-Fi (LAN) and the Internet (WAN).
 
-[Features](#-key-features) • [How It Works](#-architecture--how-it-works) • [Installation](#-installation) • [Security](#-security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki)
+[Features](#features) • [How It Works](#how-it-works) • [Installation](#installation) • [Security](#security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 </div>
 
@@ -61,6 +61,7 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 
 ---
 
+<a id="features"></a>
 ## ✨ Key Features
 
 - 🖱️ **Hardware-Level Trackpad Emulation:**
@@ -89,6 +90,7 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 
 ---
 
+<a id="how-it-works"></a>
 ## 🏗️ Architecture & How It Works
 
 ```
@@ -123,6 +125,7 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 
 ---
 
+<a id="installation"></a>
 ## 📥 Installation
 
 ### 🍏 macOS (Server)
@@ -133,4 +136,50 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
   - Under **Screen Recording**, allow Mac Remote to stream your screen.
 4. Open the **Mac Remote** app, click **Start Server** and note the 4-digit PIN on the screen.
 
-###
+### 📱 iOS (iPhone & iPad Client)
+1. Install the Mac Remote app from the [App Store](https://apps.apple.com/app/desktop-remote/id6812348430).
+2. Make sure your device is on the same Wi-Fi network as your Mac (or enter the WAN remote address shown by your Mac / scan the QR code on screen).
+3. Select your automatically discovered Mac (or connect manually / via QR), enter the 4-digit PIN and connect.
+
+### 🤖 Android (Client)
+1. Install the Mac Remote app from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
+2. Open the **Mac Remote** app, select your Mac (or scan the QR code), enter the PIN and connect.
+
+---
+
+<a id="security"></a>
+## 🔒 Security
+
+Because Mac Remote provides system-level remote access:
+- Every session is protected by dynamic 4-digit PIN verification.
+- Local Wi-Fi traffic never leaves your local network.
+- Internet connections use an isolated reverse TCP tunnel running on an Oracle Cloud Always Free VPS.
+- The macOS server is signed with an official Apple Developer ID and approved by Apple Notary.
+- See our [Security Policy (SECURITY.md)](SECURITY.md) for responsible disclosure guidelines.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Multi-touch gestures (Click, Right Click, 2-Finger Scroll, Drag Selection)
+- [x] Dynamic screen quality tiers (800p - 2200p)
+- [x] Remote access over WAN with an independent reverse tunnel and QR code
+- [x] Native iOS (iPhone & iPad) SwiftUI client
+- [x] Apple Developer ID signed & Notarized macOS DMG installer
+- [ ] Direct WebRTC P2P connection mode
+- [ ] Bluetooth LE fallback connection for offline environments
+- [ ] Multi-monitor selector on macOS
+- [ ] Biometric (Face ID / Fingerprint) quick unlock on mobile
+- [ ] Audio streaming from Mac to mobile devices
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+  <sub>Built with ❤️ for a seamless experience across Mac, iOS and Android.</sub>
+</div>
