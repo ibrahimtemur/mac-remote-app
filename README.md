@@ -9,9 +9,9 @@
   <a href="README.tr.md"><img src="https://flagcdn.com/w20/tr.png" width="20" alt="TR"> <b>Türkçe</b></a>
 </p>
 
-[![Release](https://img.shields.io/badge/Release-v1.5.0-blue?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.5.0-blue?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iOS%20%7C%20Android-black?style=for-the-badge&logo=apple)](https://github.com/ibrahimtemur/mac-remote)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iOS%20%7C%20Android-black?style=for-the-badge&logo=apple)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Documentation Wiki](https://img.shields.io/badge/Documentation-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
@@ -21,7 +21,7 @@
 
 Turn your **iPhone, iPad or Android** device into a high-precision, hardware-level wireless trackpad, media remote, keyboard and crystal-clear live screen mirror for macOS, over both local Wi-Fi (LAN) and the Internet (WAN).
 
-[Features](#-key-features) • [How It Works](#-architecture--how-it-works) • [Installation](#-installation) • [Security](#-security) • [Wiki](https://github.com/ibrahimtemur/mac-remote/wiki)
+[Features](#-key-features) • [How It Works](#-architecture--how-it-works) • [Installation](#-installation) • [Security](#-security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 </div>
 
@@ -112,70 +112,25 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 ```
 
 1. **Discovery & Pairing:**
-   - When the macOS server starts, it announces itself on the local network via Zeroconf / Bonjour (`_macremote._tcp.local.`).
-   - iOS (`NWBrowser`) and Android (`NsdManager`) automatically list the Mac server.
-   - The client completes a handshake using the 4-digit PIN shown on the Mac screen.
+  - When the macOS server starts, it announces itself on the local network via Zeroconf / Bonjour (`_macremote._tcp.local.`).
+  - iOS (`NWBrowser`) and Android (`NsdManager`) automatically list the Mac server.
+  - The client completes a handshake using the 4-digit PIN shown on the Mac screen.
 2. **Input Delivery:**
-   - Gesture and touch events are sent as lightweight JSON WebSocket packets.
-   - The server converts these packets into macOS CoreGraphics Quartz events, providing hardware-level input.
+  - Gesture and touch events are sent as lightweight JSON WebSocket packets.
+  - The server converts these packets into macOS CoreGraphics Quartz events, providing hardware-level input.
 3. **Screen Mirroring:**
-   - Screen frames are captured at the selected resolution, compressed into JPEG buffers and sent over WebSocket to the mobile device to be drawn directly on the GPU.
+  - Screen frames are captured at the selected resolution, compressed into JPEG buffers and sent over WebSocket to the mobile device to be drawn directly on the GPU.
 
 ---
 
 ## 📥 Installation
 
 ### 🍏 macOS (Server)
-1. Go to the [Releases](https://github.com/ibrahimtemur/mac-remote/releases/latest) page and download `MacRemote-v1.5.0.dmg`.
+1. Go to the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page and download `MacRemote-v1.5.0.dmg`.
 2. Open the DMG file and drag **Mac Remote.app** into your `/Applications` folder.
 3. **Accessibility & Screen Recording Permissions:**
-   - Go to **System Settings** > **Privacy & Security** > **Accessibility** and allow Mac Remote.
-   - Under **Screen Recording**, allow Mac Remote to stream your screen.
+  - Go to **System Settings** > **Privacy & Security** > **Accessibility** and allow Mac Remote.
+  - Under **Screen Recording**, allow Mac Remote to stream your screen.
 4. Open the **Mac Remote** app, click **Start Server** and note the 4-digit PIN on the screen.
 
-### 📱 iOS (iPhone & iPad Client)
-1. Install the Mac Remote app from the [App Store](https://apps.apple.com/tr/app/desktop-remote/id6812348430).
-2. Make sure your device is on the same Wi-Fi network as your Mac (or enter the WAN remote address shown by your Mac / scan the QR code on screen).
-3. Select your automatically discovered Mac (or connect manually / via QR), enter the 4-digit PIN and connect.
-
-### 🤖 Android (Client)
-1. Install the Mac Remote app from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
-2. Open the **Mac Remote** app, select your Mac (or scan the QR code), enter the PIN and connect.
-
----
-
-## 🔒 Security
-
-Because Mac Remote provides system-level remote access:
-- Every session is protected by dynamic 4-digit PIN verification.
-- Local Wi-Fi traffic never leaves your local network.
-- Internet connections use an isolated reverse TCP tunnel running on an Oracle Cloud Always Free VPS.
-- The macOS server is signed with an official Apple Developer ID and approved by Apple Notary.
-- See our [Security Policy (SECURITY.md)](SECURITY.md) for responsible disclosure guidelines.
-
----
-
-## 🗺️ Roadmap
-
-- [x] Multi-touch gestures (Click, Right Click, 2-Finger Scroll, Drag Selection)
-- [x] Dynamic screen quality tiers (800p - 2200p)
-- [x] Remote access over WAN with an independent reverse tunnel and QR code
-- [x] Native iOS (iPhone & iPad) SwiftUI client
-- [x] Apple Developer ID signed & Notarized macOS DMG installer
-- [ ] Direct WebRTC P2P connection mode
-- [ ] Bluetooth LE fallback connection for offline environments
-- [ ] Multi-monitor selector on macOS
-- [ ] Biometric (Face ID / Fingerprint) quick unlock on mobile
-- [ ] Audio streaming from Mac to mobile devices
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  <sub>Built with ❤️ for a seamless experience across Mac, iOS and Android.</sub>
-</div>
+###
