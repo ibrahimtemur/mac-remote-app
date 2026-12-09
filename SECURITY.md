@@ -34,7 +34,7 @@ We release security fixes and updates for the following versions:
    - Users can revoke all linked hosts and delete their Firebase account at any time via **Settings → Delete Account** (`DELETE /v1/account/devices`).
 
 4. **Operating System Privilege Boundaries:**
-   - **Windows 11:** The Inno Setup installer adds an inbound Windows Defender Firewall rule scoped exclusively to the **Private** network profile (`TCP 8765`). Elevated UAC/UIPI windows are never bypassed silently.
+   - **Windows 11:** Distributed as a Microsoft Store MSIX package (`runFullTrust` + `privateNetworkClientServer` + `internetClientServer`) and portable ZIP (`DesktopRemote-Windows-v2.0.0.zip`). Scopes inbound access to Private networks on TCP `8765`, and elevated UAC/UIPI windows are never bypassed silently.
    - **macOS:** Requires explicit user approval under **System Settings > Privacy & Security > Accessibility** and **Screen Recording**.
 
 ---

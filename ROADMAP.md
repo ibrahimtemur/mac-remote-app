@@ -5,11 +5,11 @@ This document outlines upcoming architectural enhancements and features planned 
 ---
 
 ## ✅ Completed in v2.0.0
-- Cross-platform Desktop Server for **Windows 11** (`SendInput` HiDPI/Unicode + Inno Setup) and **macOS** (`Quartz` + `.dmg`/`.pkg`).
+- Cross-platform Desktop Server for **Windows 11** (`SendInput` HiDPI/Unicode + Microsoft Store MSIX / portable ZIP) and **macOS** (`Quartz` + Developer ID signed & Apple Notarized `.dmg`).
 - Mandatory TLS (`wss://`) with ECDSA P-256 SHA-256 certificate pinning and TOFU verification.
 - Cryptographic **6-digit PIN** with 5-attempt exponential brute-force lockout.
-- Pro WAN **WSS Relay** (Caddy Let's Encrypt TLS) with 6-character **Device Link** and OS Keyring token storage.
-- Unified **Dark & Light** design system across Desktop, iOS, and Android with instant **EN / TR** localization.
+- Pro WAN **WSS Relay** (Caddy Let's Encrypt TLS) with 6-character **Device Link**, one-tap linked device list, and OS Keyring token storage.
+- Unified **Dark-first** design system across Desktop, iOS/iPadOS (adaptive layout), and Android with instant **EN / TR** localization, trackpad 16:9 live preview (`set_stream`), LAN refresh, and direct store update alerts.
 - Store compliance: Google AdMob + UMP Consent, RevenueCat / StoreKit 2 Pro subscriptions, Sign in with Apple, and In-App Account Deletion.
 
 ---
