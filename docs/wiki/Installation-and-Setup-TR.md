@@ -5,11 +5,11 @@
   <a href="Installation-and-Setup-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Bu rehber; **Windows 11** veya **macOS** üzerine **Desktop Remote** sunucusunu kurmanız, **iOS** / **Android** mobil istemcilerini yüklemeniz ve TLS (`wss://`) üzerinden güvenli eşleşme yapmanız için gereken adımları içerir.
+Bu rehber; **Windows** veya **macOS** üzerine **Desktop Remote** sunucusunu kurmanız, **iOS** / **Android** mobil istemcilerini yüklemeniz ve TLS (`wss://`) üzerinden güvenli eşleşme yapmanız için gereken adımları içerir.
 
 ---
 
-## 1. Windows 11 Sunucu Kurulumu
+## 1. Windows Sunucu Kurulumu
 
 1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin (Store ID `9MWQBN375TSJ`) veya [Desktop Remote Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından taşınabilir `DesktopRemote-Windows-v2.0.0.zip` arşivini indirin.
 2. **Desktop Remote**'u başlatın; Windows Defender Güvenlik Duvarı TCP `8765` portu için izin isterse **Özel (Private)** ağlara izin verin.

@@ -5,7 +5,7 @@
   <a href="Troubleshooting-and-FAQ-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Windows 11, macOS, iOS ve Android üzerinde **Desktop Remote v2.0** kullanırken karşılaşabileceğiniz yaygın sorunlar ve çözümleri:
+Windows, macOS, iOS ve Android üzerinde **Desktop Remote v2.0** kullanırken karşılaşabileceğiniz yaygın sorunlar ve çözümleri:
 
 ---
 
@@ -20,7 +20,7 @@ Windows 11, macOS, iOS ve Android üzerinde **Desktop Remote v2.0** kullanırken
 
 ---
 
-### S2: Windows 11'de Görev Yöneticisi veya Yönetici pencerelerine tıklayamıyorum.
+### S2: Windows'ta Görev Yöneticisi veya Yönetici pencerelerine tıklayamıyorum.
 **Sebep:** Windows Kullanıcı Arayüzü Ayrıcalık İzolasyonu (UIPI), standart izinli uygulamaların Yönetici (UAC) pencerelerine girdi göndermesini engeller.
 **Çözüm:** Yükseltilmiş pencereleri kontrol etmek için Desktop Remote'u kapatıp **Sağ Tık → Yönetici olarak çalıştır** ile başlatın.
 

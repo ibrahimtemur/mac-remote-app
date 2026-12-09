@@ -5,7 +5,7 @@
   <a href="Gestures-and-Controls-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-The **Desktop Remote** mobile interface delivers precision physical trackpad ergonomics alongside quick-action keyboard and media controls for both **Windows 11** and **macOS**.
+The **Desktop Remote** mobile interface delivers precision physical trackpad ergonomics alongside quick-action keyboard and media controls for both **Windows** and **macOS**.
 
 ---
 
@@ -33,13 +33,13 @@ Below the touch canvas, tactile shortcut buttons are available:
 
 ## ⌨️ Keyboard Input
 Tap the **Keyboard** (`Klavye`) icon in the action bar:
-- Type sentences directly using full Unicode delivery (including Turkish characters and emojis on Windows 11 and macOS).
+- Type sentences directly using full Unicode delivery (including Turkish characters and emojis on Windows and macOS).
 - Use quick-access buttons for **Space (`␣`)**, **Backspace (`⌫`)**, **Enter (`⏎`)**, and **Escape (`Esc`)**.
 
 ---
 
 ## 🎬 Media & Presentation Controls
-Trigger native Windows 11 and macOS system media keys:
+Trigger native Windows and macOS system media keys:
 - **Play / Pause (`Oynat / Durdur`)**
 - **Previous / Next Track** (media or presentation slides)
 - **10s Rewind / 10s Forward**

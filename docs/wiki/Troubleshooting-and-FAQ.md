@@ -5,7 +5,7 @@
   <a href="Troubleshooting-and-FAQ-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Solutions to the most common questions and connection issues when using **Desktop Remote v2.0** on Windows 11, macOS, iOS, and Android.
+Solutions to the most common questions and connection issues when using **Desktop Remote v2.0** on Windows, macOS, iOS, and Android.
 
 ---
 
@@ -20,7 +20,7 @@ Solutions to the most common questions and connection issues when using **Deskto
 
 ---
 
-### Q2: I connected to Windows 11, but clicks don't affect Task Manager or Admin windows.
+### Q2: I connected to Windows, but clicks don't affect Task Manager or Admin windows.
 **Cause:** Windows User Interface Privilege Isolation (UIPI) prevents non-elevated apps from sending input to elevated Administrator windows.
 **Solution:** Close Desktop Remote and launch it via **Right-click → Run as Administrator** when you need to interact with elevated windows.
 

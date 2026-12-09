@@ -5,7 +5,7 @@
   <a href="Gestures-and-Controls-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-**Desktop Remote** mobil arayüzü, hem **Windows 11** hem de **macOS** için hassas trackpad ergonomisini hızlı klavye ve medya kontrolleriyle birleştirir.
+**Desktop Remote** mobil arayüzü, hem **Windows** hem de **macOS** için hassas trackpad ergonomisini hızlı klavye ve medya kontrolleriyle birleştirir.
 
 ---
 
@@ -33,13 +33,13 @@ Dokunmatik alanın altındaki kısayol butonları:
 
 ## ⌨️ Klavye Girişi
 Aksiyon çubuğundaki **Klavye** simgesine dokunun:
-- Windows 11 ve macOS'ta Türkçe karakterler ve emojiler dahil tam Unicode metin gönderin.
+- Windows ve macOS'ta Türkçe karakterler ve emojiler dahil tam Unicode metin gönderin.
 - Hızlı yardımcı tuşlar: **Space (`␣`)**, **Backspace (`⌫`)**, **Enter (`⏎`)**, **Escape (`Esc`)**.
 
 ---
 
 ## 🎬 Medya & Sunum Kontrolleri
-Yerel Windows 11 ve macOS medya tuşlarını tetikler:
+Yerel Windows ve macOS medya tuşlarını tetikler:
 - **Oynat / Durdur**
 - **Önceki / Sonraki Parça** (medya veya sunum slaytları)
 - **10sn Geri / 10sn İleri**

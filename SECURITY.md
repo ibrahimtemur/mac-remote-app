@@ -2,7 +2,7 @@
 
 ## ⚠️ Security Overview for Desktop Remote
 
-Because **Desktop Remote** provides hardware-level remote control capabilities (mouse emulation, keystrokes, live screen capture, and system shortcuts) over your **Windows 11** or **macOS** computer from iOS and Android devices, security and responsible disclosure are our highest priorities.
+Because **Desktop Remote** provides hardware-level remote control capabilities (mouse emulation, keystrokes, live screen capture, and system shortcuts) over your **Windows** or **macOS** computer from iOS and Android devices, security and responsible disclosure are our highest priorities.
 
 ---
 
@@ -34,7 +34,7 @@ We release security fixes and updates for the following versions:
    - Users can revoke all linked hosts and delete their Firebase account at any time via **Settings → Delete Account** (`DELETE /v1/account/devices`).
 
 4. **Operating System Privilege Boundaries:**
-   - **Windows 11:** Distributed as a Microsoft Store MSIX package (`runFullTrust` + `privateNetworkClientServer` + `internetClientServer`) and portable ZIP (`DesktopRemote-Windows-v2.0.0.zip`). Scopes inbound access to Private networks on TCP `8765`, and elevated UAC/UIPI windows are never bypassed silently.
+   - **Windows:** Distributed as a Microsoft Store MSIX package (`runFullTrust` + `privateNetworkClientServer` + `internetClientServer`) and portable ZIP (`DesktopRemote-Windows-v2.0.0.zip`). Scopes inbound access to Private networks on TCP `8765`, and elevated UAC/UIPI windows are never bypassed silently.
    - **macOS:** Requires explicit user approval under **System Settings > Privacy & Security > Accessibility** and **Screen Recording**.
 
 ---
@@ -45,5 +45,5 @@ If you discover a security vulnerability in **Desktop Remote**:
 
 1. **DO NOT** disclose the issue publicly (GitHub Issues, social media, or forums) before a fix is released.
 2. Submit a confidential report via **GitHub Security Advisories** or email **`ibrahimtemur847@gmail.com`** directly.
-3. Include detailed reproduction steps, affected platform/version (`Windows 11`, `macOS`, `iOS`, `Android`, or `Relay`), and impact assessment.
+3. Include detailed reproduction steps, affected platform/version (`Windows`, `macOS`, `iOS`, `Android`, or `Relay`), and impact assessment.
 4. We acknowledge reports within **48 hours** and target coordinated remediation within **7 business days**.

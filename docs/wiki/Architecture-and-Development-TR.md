@@ -29,7 +29,7 @@ graph TD
         Droid_Discovery --> Droid_WS
     end
 
-    subgraph Masaüstü Sunucu ["Masaüstü Sunucu (Windows 11 & macOS / PyQt6)"]
+    subgraph Masaüstü Sunucu ["Masaüstü Sunucu (Windows & macOS / PyQt6)"]
         WSServer[TLS WSS Sunucusu (Port 8765)]
         mDNS[Zeroconf / Bonjour (_macremote._tcp, proto=2)]
         InputCtrl[Girdi Katmanı (Win32 SendInput / Quartz)]

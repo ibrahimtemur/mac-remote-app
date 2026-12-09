@@ -5,11 +5,11 @@
   <a href="Installation-and-Setup-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-This guide walks you through installing the **Desktop Remote** server on **Windows 11** or **macOS**, installing the **iOS** and **Android** mobile clients, and pairing securely over TLS (`wss://`).
+This guide walks you through installing the **Desktop Remote** server on **Windows** or **macOS**, installing the **iOS** and **Android** mobile clients, and pairing securely over TLS (`wss://`).
 
 ---
 
-## 1. Windows 11 Server Installation
+## 1. Windows Server Installation
 
 1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) (Store ID `9MWQBN375TSJ`), or download `DesktopRemote-Windows-v2.0.0.zip` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
 2. Launch **Desktop Remote** and allow **Private** network access for TCP port `8765` when prompted by Windows Defender Firewall.
@@ -56,6 +56,6 @@ sequenceDiagram
     Host-->>Mobile: Stream Live JPEG Screen Frames
 ```
 
-1. Click **Start Server** on your Windows 11 or macOS computer. A random **6-digit PIN** and **QR code** (containing `wss://` URL and SHA-256 certificate fingerprint — never the PIN) will appear.
+1. Click **Start Server** on your Windows or macOS computer. A random **6-digit PIN** and **QR code** (containing `wss://` URL and SHA-256 certificate fingerprint — never the PIN) will appear.
 2. On mobile, tap your discovered computer (or scan the QR code). If connecting by manual IP, confirm the **TOFU** TLS fingerprint matching your desktop panel.
 3. Enter the **6-digit PIN** and start controlling.

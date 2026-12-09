@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.0.0] - 2026-12-10
 
 ### Added
-- **Windows 11 Desktop Server & Microsoft Store MSIX:**
+- **Windows Desktop Server & Microsoft Store MSIX:**
   - Pure `ctypes` Win32 `SendInput` backend with `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` multi-monitor coordinate mapping, `KEYEVENTF_UNICODE` UTF-16LE input (Turkish characters & emojis), media/system hotkeys, screen sleep command, and UAC/UIPI privilege hints.
   - Thread-local `mss.mss()` capture worker pool for Windows GDI thread safety.
   - PyInstaller packaging (`DesktopRemote.exe`), Microsoft Store MSIX packaging (`DesktopRemote-v2.0.0-x64.msix`), and portable archive (`DesktopRemote-Windows-v2.0.0.zip`).

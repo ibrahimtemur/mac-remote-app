@@ -15,7 +15,7 @@ Yerel Wi-Fi (**LAN**) kontrolü hesap gerektirmeden **%100 ücretsiz** çalış�
 flowchart LR
     Phone[Mobil İstemci<br/>iOS / iPadOS / Android<br/>Pro Abonelik] -->|WSS TLS :443| Caddy[Caddy Ters Vekil<br/>Let's Encrypt HTTPS/WSS]
     Caddy --> Relay[Desktop Remote WSS Relay<br/>Bellek İçi Geçici Köprü]
-    Relay <-->|WSS TLS :443| Host[Desktop Remote Sunucu<br/>Windows 11 / macOS]
+    Relay <-->|WSS TLS :443| Host[Desktop Remote Sunucu<br/>Windows / macOS]
 ```
 
 1. **Port Yönlendirme Yok & Kayıt Yok:** Hem masaüstü sunucu hem mobil istemci `:443` üzerinden dışarıya doğru TLS (`wss://`) bağlantısı kurar. Ekran pikselleri ve tuş vuruşları yalnızca bellekte anlık yönlendirilir, kesinlikle kaydedilmez.
@@ -29,7 +29,7 @@ flowchart LR
 
 ### 1. Adım: Masaüstü Cihazını Bağlama (Tek Seferlik)
 1. Aktif **Desktop Remote Pro** aboneliğinizle mobil uygulamada giriş yapın (Google ile Giriş veya Sign in with Apple).
-2. Windows 11 veya macOS sunucunuzda **Pro Hesabı Bağla** butonuna tıklayarak 5 dakika geçerli **6 karakterli Device Link kodu** (veya QR) üretin.
+2. Windows veya macOS sunucunuzda **Pro Hesabı Bağla** butonuna tıklayarak 5 dakika geçerli **6 karakterli Device Link kodu** (veya QR) üretin.
 3. Mobil uygulamada **Ayarlar → Cihaz Bağlama (Device Link)** ekranından bu kodu onaylayın.
 
 ### 2. Adım: WAN Modunu Başlatma & Bağlanma

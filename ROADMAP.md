@@ -5,7 +5,7 @@ This document outlines upcoming architectural enhancements and features planned 
 ---
 
 ## ✅ Completed in v2.0.0
-- Cross-platform Desktop Server for **Windows 11** (`SendInput` HiDPI/Unicode + Microsoft Store MSIX / portable ZIP) and **macOS** (`Quartz` + Developer ID signed & Apple Notarized `.dmg`).
+- Cross-platform Desktop Server for **Windows** (`SendInput` HiDPI/Unicode + Microsoft Store MSIX / portable ZIP) and **macOS** (`Quartz` + Developer ID signed & Apple Notarized `.dmg`).
 - Mandatory TLS (`wss://`) with ECDSA P-256 SHA-256 certificate pinning and TOFU verification.
 - Cryptographic **6-digit PIN** with 5-attempt exponential brute-force lockout.
 - Pro WAN **WSS Relay** (Caddy Let's Encrypt TLS) with 6-character **Device Link**, one-tap linked device list, and OS Keyring token storage.
@@ -21,14 +21,14 @@ This document outlines upcoming architectural enhancements and features planned 
 - **Benefits:** Ultra-low latency (~5–20 ms) and reduced VPS relay bandwidth load.
 - **Architecture:** Reuse the existing WSS Relay signaling channel with public STUN and fallback TURN relay, backed by `aiortc` on desktop and native WebRTC on iOS/Android.
 
-### 2. Multi-Monitor Selector (Windows 11 & macOS)
+### 2. Multi-Monitor Selector (Windows & macOS)
 - **Goal:** Allow switching live screen capture between individual physical displays or viewing the combined virtual desktop.
 
 ### 3. Biometric Quick Unlock (Face ID / Touch ID / Android BiometricPrompt)
 - **Goal:** Allow trusted previously paired devices to unlock reconnection sessions seamlessly with device biometrics.
 
 ### 4. Low-Latency Desktop Audio Streaming
-- **Goal:** Optional Opus audio streaming from Windows 11 and macOS hosts to the connected mobile device during media playback.
+- **Goal:** Optional Opus audio streaming from Windows and macOS hosts to the connected mobile device during media playback.
 
 ### 5. Bluetooth LE Offline Fallback
 - **Goal:** Basic trackpad and media control fallback when Wi-Fi networks are unavailable.

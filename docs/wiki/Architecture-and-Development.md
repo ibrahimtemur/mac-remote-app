@@ -29,7 +29,7 @@ graph TD
         Droid_Discovery --> Droid_WS
     end
 
-    subgraph Desktop Host ["Desktop Server (Windows 11 & macOS / PyQt6)"]
+    subgraph Desktop Host ["Desktop Server (Windows & macOS / PyQt6)"]
         WSServer[TLS WSS Server (Port 8765)]
         mDNS[Zeroconf / Bonjour (_macremote._tcp, proto=2)]
         InputCtrl[Input Backend (Win32 SendInput / Quartz)]

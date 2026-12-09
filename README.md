@@ -2,7 +2,7 @@
 
 # 🖥️ Desktop Remote
 
-### Ultra-Low-Latency Encrypted Wireless Trackpad, Keyboard & Live Screen Mirror for Windows 11 & macOS, from iOS (iPhone & iPad) and Android Devices
+### Ultra-Low-Latency Encrypted Wireless Trackpad, Keyboard & Live Screen Mirror for Windows & macOS, from iOS (iPhone & iPad) and Android Devices
 
 <p align="center">
   <a href="README.md"><img src="https://flagcdn.com/w20/gb.png" width="20" alt="EN"> <b>English</b></a> •
@@ -11,7 +11,7 @@
 
 [![Release](https://img.shields.io/badge/Release-v2.0.0-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Documentation Wiki](https://img.shields.io/badge/Documentation-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
@@ -20,7 +20,7 @@
 
 <br/>
 
-Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-level wireless trackpad, media remote, quick keyboard, and crystal-clear live screen mirror for **Windows 11 and macOS**, over encrypted local Wi-Fi (LAN) and optional Pro Internet Relay (WAN).
+Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-level wireless trackpad, media remote, quick keyboard, and crystal-clear live screen mirror for **Windows and macOS**, over encrypted local Wi-Fi (LAN) and optional Pro Internet Relay (WAN).
 
 [Features](#-key-features) • [Screenshots](#-screenshots) • [How It Works](#-architecture--how-it-works) • [Installation](#-installation) • [Security](#-security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki) • [Privacy Policy](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html)
 
@@ -31,7 +31,7 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 ## 📸 Screenshots
 
 <div align="center">
-  <h3>🖥️ Desktop Server Control Panel (Windows 11 &amp; macOS)</h3>
+  <h3>🖥️ Desktop Server Control Panel (Windows &amp; macOS)</h3>
   <table>
     <tr>
       <td align="center"><b><img src="https://flagcdn.com/w20/gb.png" width="16" alt="EN"> English</b></td>
@@ -92,8 +92,8 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 
 ## ✨ Key Features
 
-- 🖥️ **Cross-Platform Desktop Host (Windows 11 & macOS):**
-  - **Windows 11:** Pure Win32 `SendInput` backend with `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` multi-monitor support, UTF-16LE `KEYEVENTF_UNICODE` typing (Turkish characters & emojis), UAC awareness, and Microsoft Store MSIX + portable ZIP distribution.
+- 🖥️ **Cross-Platform Desktop Host (Windows & macOS):**
+  - **Windows:** Pure Win32 `SendInput` backend with `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` multi-monitor support, UTF-16LE `KEYEVENTF_UNICODE` typing (Turkish characters & emojis), UAC awareness, and Microsoft Store MSIX + portable ZIP distribution.
   - **macOS:** Native CoreGraphics (`Quartz`) hardware-level cursor, scroll, drag, and media event injection, distributed as a Developer ID signed & Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.0.dmg`) with clean mDNS shutdown cleanup.
 - 🖱️ **Hardware-Level Trackpad & Toggleable 16:9 Live Preview:**
   - 1-finger move (sub-pixel precision), 1-finger tap (left click), 1-finger long press / 2-finger tap (right click), smooth 2-finger vertical & horizontal scrolling, and **"Select Text"** drag mode.
@@ -130,7 +130,7 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
                         ├── 2. Mandatory wss:// (SHA-256 Pinning / TOFU) + 6-Digit PIN & Lockout
                         ├── 3. JSON Input Commands + set_stream  ───► ┌───────────────────────────────┐
                         │                                             │        Desktop Server         │
-                        │                                             │   (Windows 11 & macOS / PyQt6)│
+                        │                                             │     (Windows & macOS / PyQt6) │
                         │                                             ├───────────────────────────────┤
                         │                                             │ • Zeroconf / dns-sd Broadcaster
                         │                                             │ • Asyncio TLS WSS Server      │
@@ -143,7 +143,7 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 
 ## 📥 Installation
 
-### 🪟 Windows 11 (Server)
+### 🪟 Windows (Server)
 1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download `DesktopRemote-Windows-v2.0.0.zip` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
 2. Launch **Desktop Remote** (when prompted by Windows Firewall, allow **Private** networks for TCP port `8765`).
 3. Click **Start Server** and pair using the QR code or 6-digit PIN.
@@ -159,7 +159,7 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 
 ### 🤖 Android (Client)
 1. Install **Desktop Remote** from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
-2. Select your discovered Windows 11 or macOS host (or scan the QR code), enter the 6-digit PIN, and start controlling.
+2. Select your discovered Windows or macOS host (or scan the QR code), enter the 6-digit PIN, and start controlling.
 
 ---
 
@@ -186,5 +186,5 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ---
 
 <div align="center">
-  <sub>Desktop Remote v2.0.0 • Developed by <b>Ibrahim Temur</b> for Windows 11, macOS, iOS, iPadOS, and Android.</sub>
+  <sub>Desktop Remote v2.0.0 • Developed by <b>Ibrahim Temur</b> for Windows, macOS, iOS, iPadOS, and Android.</sub>
 </div>

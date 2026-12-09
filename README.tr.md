@@ -2,7 +2,7 @@
 
 # 🖥️ Desktop Remote
 
-### iOS (iPhone & iPad) ve Android Cihazlardan Windows 11 ve macOS İçin Ultra Düşük Gecikmeli, Şifreli Kablosuz Trackpad, Klavye ve Canlı Ekran Yansıtıcı
+### iOS (iPhone & iPad) ve Android Cihazlardan Windows ve macOS İçin Ultra Düşük Gecikmeli, Şifreli Kablosuz Trackpad, Klavye ve Canlı Ekran Yansıtıcı
 
 <p align="center">
   <a href="README.md"><img src="https://flagcdn.com/w20/gb.png" width="20" alt="EN"> <b>English</b></a> •
@@ -11,7 +11,7 @@
 
 [![Sürüm](https://img.shields.io/badge/Sürüm-v2.0.0-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Wiki Dokümantasyonu](https://img.shields.io/badge/Dokümantasyon-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
@@ -20,7 +20,7 @@
 
 <br/>
 
-**iPhone, iPad veya Android** cihazınızı; şifreli Yerel Wi-Fi (LAN) ve isteğe bağlı Pro İnternet Relay (WAN) üzerinden **Windows 11 ve macOS** için donanım düzeyinde yüksek hassasiyetli kablosuz trackpad'e, medya kumandasına, hızlı klavyeye ve kristal netliğinde canlı ekran yansıtıcısına dönüştürün.
+**iPhone, iPad veya Android** cihazınızı; şifreli Yerel Wi-Fi (LAN) ve isteğe bağlı Pro İnternet Relay (WAN) üzerinden **Windows ve macOS** için donanım düzeyinde yüksek hassasiyetli kablosuz trackpad'e, medya kumandasına, hızlı klavyeye ve kristal netliğinde canlı ekran yansıtıcısına dönüştürün.
 
 [Özellikler](#-öne-çıkan-özellikler) • [Ekran Görüntüleri](#-ekran-görüntüleri) • [Nasıl Çalışır](#-mimari--nasıl-çalışır) • [Kurulum](#-kurulum) • [Güvenlik](#-güvenlik) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki) • [Gizlilik Politikası](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html)
 
@@ -31,7 +31,7 @@
 ## 📸 Ekran Görüntüleri
 
 <div align="center">
-  <h3>🖥️ Masaüstü Sunucu Kontrol Paneli (Windows 11 &amp; macOS)</h3>
+  <h3>🖥️ Masaüstü Sunucu Kontrol Paneli (Windows &amp; macOS)</h3>
   <table>
     <tr>
       <td align="center"><b><img src="https://flagcdn.com/w20/gb.png" width="16" alt="EN"> English</b></td>
@@ -92,8 +92,8 @@
 
 ## ✨ Öne Çıkan Özellikler
 
-- 🖥️ **Çapraz Platform Masaüstü Sunucu (Windows 11 & macOS):**
-  - **Windows 11:** `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` çoklu monitör desteği, UTF-16LE `KEYEVENTF_UNICODE` yazımı (Türkçe karakterler ve emojiler), UAC uyarısı ve Microsoft Store MSIX + taşınabilir ZIP dağıtımıyla saf Win32 `SendInput` altyapısı.
+- 🖥️ **Çapraz Platform Masaüstü Sunucu (Windows & macOS):**
+  - **Windows:** `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` çoklu monitör desteği, UTF-16LE `KEYEVENTF_UNICODE` yazımı (Türkçe karakterler ve emojiler), UAC uyarısı ve Microsoft Store MSIX + taşınabilir ZIP dağıtımıyla saf Win32 `SendInput` altyapısı.
   - **macOS:** Yerel CoreGraphics (`Quartz`) imleç, kaydırma, sürükleme ve medya olayları; Developer ID imzalı, Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.0.dmg`) ve temiz mDNS kapanışı.
 - 🖱️ **Donanım Düzeyinde Trackpad & Aç/Kapa 16:9 Canlı Önizleme:**
   - 1 parmakla alt piksel hassasiyetinde imleç hareketi, 1 parmak dokunma (sol tık), uzun basma veya 2 parmak dokunma (sağ tık), 2 parmakla akıcı dikey/yatay kaydırma ve **"Metin Seç"** sürükleme modu.
@@ -130,7 +130,7 @@
                         ├── 2. Zorunlu wss:// (SHA-256 Pinning / TOFU) + 6 Haneli PIN & Kilit
                         ├── 3. JSON Girdi Komutları + set_stream  ─► ┌───────────────────────────────┐
                         │                                            │       Masaüstü Sunucu         │
-                        │                                            │   (Windows 11 & macOS / PyQt6)│
+                        │                                            │     (Windows & macOS / PyQt6) │
                         │                                            ├───────────────────────────────┤
                         │                                            │ • Zeroconf / dns-sd Yayıncısı │
                         │                                            │ • Asyncio TLS WSS Sunucusu    │
@@ -143,7 +143,7 @@
 
 ## 📥 Kurulum
 
-### 🪟 Windows 11 (Sunucu)
+### 🪟 Windows (Sunucu)
 1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin veya [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından taşınabilir `DesktopRemote-Windows-v2.0.0.zip` arşivini indirin.
 2. **Desktop Remote**'u başlatın; Windows Güvenlik Duvarı sorarsa TCP `8765` portu için **Özel (Private)** ağlara izin verin.
 3. **Sunucuyu Başlat**'a tıklayın ve QR kod veya 6 haneli PIN ile bağlanın.
@@ -159,7 +159,7 @@
 
 ### 🤖 Android (İstemci)
 1. **Desktop Remote** uygulamasını [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote) üzerinden yükleyin.
-2. Otomatik bulunan Windows 11 veya macOS bilgisayarınızı seçin (veya QR kodu taratın) ve 6 haneli PIN ile bağlanın.
+2. Otomatik bulunan Windows veya macOS bilgisayarınızı seçin (veya QR kodu taratın) ve 6 haneli PIN ile bağlanın.
 
 ---
 
@@ -186,5 +186,5 @@ Bu proje **MIT Lisansı** ile lisanslanmıştır — detaylar için [LICENSE](LI
 ---
 
 <div align="center">
-  <sub>Desktop Remote v2.0.0 • Windows 11, macOS, iOS, iPadOS ve Android için <b>Ibrahim Temur</b> tarafından geliştirildi.</sub>
+  <sub>Desktop Remote v2.0.0 • Windows, macOS, iOS, iPadOS ve Android için <b>Ibrahim Temur</b> tarafından geliştirildi.</sub>
 </div>

@@ -15,7 +15,7 @@ While local Wi-Fi (**LAN**) control is **100% free** with zero account required,
 flowchart LR
     Phone[Mobile Client<br/>iOS / iPadOS / Android<br/>Pro Subscription] -->|WSS TLS :443| Caddy[Caddy Reverse Proxy<br/>Let's Encrypt HTTPS/WSS]
     Caddy --> Relay[Desktop Remote WSS Relay<br/>Transient Memory Bridge]
-    Relay <-->|WSS TLS :443| Host[Desktop Remote Server<br/>Windows 11 / macOS]
+    Relay <-->|WSS TLS :443| Host[Desktop Remote Server<br/>Windows / macOS]
 ```
 
 1. **Zero Port Forwarding & Zero Stored Media:** Both the desktop host and mobile client open outbound TLS (`wss://`) connections on `:443` to the relay. Screen pixels and keystrokes are forwarded strictly in memory and are never logged or persisted.
@@ -29,7 +29,7 @@ flowchart LR
 
 ### Step 1: Link Your Desktop Host (One-Time)
 1. Sign in inside the mobile app (Google Sign-In or Sign in with Apple) with an active **Desktop Remote Pro** subscription.
-2. On your Windows 11 or macOS server, click **Link Pro Account** to generate a 5-minute **6-character Device Link code** (and QR).
+2. On your Windows or macOS server, click **Link Pro Account** to generate a 5-minute **6-character Device Link code** (and QR).
 3. On mobile, go to **Settings → Device Link** and approve the 6-character code (or scan the link QR).
 
 ### Step 2: Start WAN Mode & Connect
