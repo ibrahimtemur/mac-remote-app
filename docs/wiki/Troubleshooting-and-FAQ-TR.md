@@ -5,47 +5,48 @@
   <a href="Troubleshooting-and-FAQ-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Mac Remote kullanırken karşılaşabileceğiniz en yaygın sorular ve çözümleri:
+Windows 11, macOS, iOS ve Android üzerinde **Desktop Remote v2.0** kullanırken karşılaşabileceğiniz yaygın sorunlar ve çözümleri:
 
 ---
 
 ## ❓ Sıkça Sorulan Sorular
 
-### S1: Telefonum Mac'imi otomatik olarak bulamıyor.
+### S1: Telefonum bilgisayarımı otomatik olarak bulamıyor.
 **Kontrol Listesi:**
-1. **Aynı Wi-Fi Kontrolü:** Mac'inizin ve telefonunuzun **birebir aynı Wi-Fi ağına** bağlı olduğundan emin olun.
-2. **Misafir Ağı / AP İzolasyonu:** Halka açık veya otel Wi-Fi ağlarında cihazların birbiriyle konuşmasını engelleyen *AP İzolasyonu* açık olabilir. Bu durumda **WAN Tüneli** modunu kullanın.
-3. **macOS Güvenlik Duvarı:**
-   - **Sistem Ayarları > Ağ > Güvenlik Duvarı** bölümüne gidin.
-   - `Mac Remote.app` için gelen bağlantılara izin verildiğinden emin olun.
-4. **Manuel Bağlantı:** Mac'inizin yerel IP adresiyle doğrudan bağlanabilirsiniz:
-   - Mac'inizde IP adresinize bakın (örn: `192.168.1.50`).
-   - Mobil uygulamada Manuel Bağlantı alanına `ws://192.168.1.50:8765` yazın.
+1. **Aynı Wi-Fi Kontrolü:** Bilgisayarınızın ve telefonunuzun **birebir aynı Wi-Fi ağına** bağlı olduğundan ve *AP/İstemci İzolasyonu* olan bir misafir ağında olmadığınızdan emin olun.
+2. **Windows Defender Güvenlik Duvarı:** Özel (Private) ağ profilinde **Desktop Remote (TCP 8765)** gelen kuralının açık olduğunu doğrulayın (`DesktopRemote-Setup-2.0.0.exe` bunu otomatik ekler).
+3. **macOS Güvenlik Duvarı & iOS Yerel Ağ:** **Sistem Ayarları > Ağ > Güvenlik Duvarı** altında `Desktop Remote.app` izinli olmalı; iOS'ta **Yerel Ağ** izni verilmiş olmalıdır.
+4. **Manuel `wss://` Bağlantısı (TOFU):** Manuel Bağlantı alanına `wss://<YEREL-IP>:8765` yazın ve **TOFU** onay penceresinde görünen SHA-256 parmak izinin masaüstü ekranındakiyle eşleştiğini onaylayın.
 
 ---
 
-### S2: Bağlantı kuruldu ancak imleç hareket etmiyor.
-**Sebep:** macOS Erişilebilirlik izni eksik veya pasif kalmış.
+### S2: Windows 11'de Görev Yöneticisi veya Yönetici pencerelerine tıklayamıyorum.
+**Sebep:** Windows Kullanıcı Arayüzü Ayrıcalık İzolasyonu (UIPI), standart izinli uygulamaların Yönetici (UAC) pencerelerine girdi göndermesini engeller.
+**Çözüm:** Yükseltilmiş pencereleri kontrol etmek için Desktop Remote'u kapatıp **Sağ Tık → Yönetici olarak çalıştır** ile başlatın.
+
+---
+
+### S3: macOS'ta bağlantı kuruldu ama imleç hareket etmiyor veya ekran siyah görünüyor.
+**Sebep:** macOS Erişilebilirlik veya Ekran Kaydı izni eksik.
 **Çözüm:**
-1. **Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik** bölümüne gidin.
-2. `Mac Remote` listelenmişse anahtarı **kapatıp tekrar açın**.
-3. Listelenmemişse `+` butonuna basarak `/Applications/Mac Remote.app` dosyasını ekleyin.
-4. Mac Remote uygulamasını yeniden başlatın (`✓ Erişilebilirlik İzni: Verildi` görünmelidir).
+1. **Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik** bölümünden **Desktop Remote**'u açın.
+2. **Ekran Kaydı** bölümünden **Desktop Remote**'u açın.
+3. Uygulamayı yeniden başlatın.
 
 ---
 
-### S3: WAN bağlantısı kurulamıyor veya hata veriyor.
-**Olası Nedenler:**
-1. **Güvenlik Duvarı:** Bulunduğunuz yerel ağ giden TCP tünel portunu (7835) engelliyor olabilir.
-2. **Sunucu Bakımı:** Tünel sunucusu kısa süreli bakımda olabilir.
-3. **Sunucu Başlatılmadı:** Mac'te "Sunucuyu Başlat" butonuna bastığınızdan ve ekranda port içeren adresin belirdiğinden emin olun.
+### S4: "Çok fazla hatalı PIN denemesi" kilit sayacı görünüyor.
+**Sebep:** Güvenlik gereği 5 hatalı 6 haneli PIN girişinden sonra artan süreli kilit (`30 sn`, `120 sn`, `900 sn`) devreye girer.
+**Çözüm:** Geri sayımın bitmesini bekleyin (veya masaüstü sunucuda **Sunucuyu Yeniden Başlat** ile yeni bir 6 haneli PIN üretin).
 
 ---
 
-### S4: Verilerim güvende mi? Tuş vuruşlarım kaydediliyor mu?
-**Cevap: Kesinlikle güvende.**
-- Yerel bağlantılar doğrudan Wi-Fi ağınız üzerinden cihazlar arası gerçekleşir.
-- Hiçbir analitik, izleyici veya harici sunucuya veri gönderilmez; tuşlar kaydedilmez.
-- WAN tüneli kullanıldığında veriler izole bir ters tünelden akar, sunucuda saklanmaz.
-- Tüm kaynak kodları MIT lisansı altında tamamen açıktır.
+### S5: Eski v1.x sunucudan v2.0'a nasıl geçerim?
+v2.0 zorunlu `wss://` TLS şifrelemesi ve 6 haneli PIN (`proto=2`) kullanır. Mobil uygulama "Masaüstü Sunucuyu Güncelle" uyarısı veriyorsa [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından **Desktop Remote v2.0.0** masaüstü sürümünü yükleyin.
 
+---
+
+### S6: Verilerim güvende mi? Ekranım veya tuş vuruşlarım kaydediliyor mu?
+- Tüm LAN ve WAN bağlantıları SHA-256 sertifika sabitlemeli veya Let's Encrypt korumalı zorunlu `wss://` TLS kullanır.
+- Ekran kareleri ve girdi komutları yalnızca geçici bellekte işlenir, **asla kaydedilmez veya saklanmaz**.
+- Ayrıntılar için [Gizlilik Politikası](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html) ve [Güvenlik Politikası](https://github.com/ibrahimtemur/mac-remote-app/blob/main/SECURITY.md) sayfalarını inceleyebilirsiniz.

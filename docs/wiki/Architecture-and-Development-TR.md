@@ -5,7 +5,7 @@
   <a href="Architecture-and-Development-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Bu belge, Mac Remote'un çok platformlu iç mimarisini, ağ protokollerini ve veri yapılarını ayrıntılı olarak açıklar.
+Bu belge, **Desktop Remote** v2.0 çok platformlu mimarisini, zorunlu TLS (`wss://`) aktarım katmanını ve WebSocket JSON protokolünü özetler.
 
 ---
 
@@ -14,52 +14,62 @@ Bu belge, Mac Remote'un çok platformlu iç mimarisini, ağ protokollerini ve ve
 ```mermaid
 graph TD
     subgraph iOS İstemci ["iOS İstemcisi (SwiftUI)"]
-        iOS_UI[Touchpad Ekranı / Hareketler]
+        iOS_UI[Touchpad & Canlı Ekran]
         iOS_Discovery[Bonjour Tarayıcı (Network.framework)]
-        iOS_WS[WebSocketClient (URLSessionWebSocketTask)]
+        iOS_WS[WSS İstemcisi (TLS Pinning / TOFU)]
         iOS_UI --> iOS_WS
         iOS_Discovery --> iOS_WS
     end
 
     subgraph Android İstemci ["Android İstemcisi (Jetpack Compose)"]
-        Droid_UI[Touchpad Ekranı / Hareketler]
+        Droid_UI[Touchpad & Canlı Ekran]
         Droid_Discovery[Keşif Yöneticisi (mDNS NsdManager)]
-        Droid_WS[WebSocketClient (OkHttp)]
+        Droid_WS[OkHttp WSS İstemcisi (TLS Pinning / TOFU)]
         Droid_UI --> Droid_WS
         Droid_Discovery --> Droid_WS
     end
 
-    subgraph macOS Sunucu ["macOS Sunucusu (PyQt6 + Asyncio)"]
-        WSServer[WebSocket Sunucusu (Port 8765)]
-        mDNS[Zeroconf / Bonjour Yayını (_macremote._tcp)]
-        InputCtrl[Girdi Yöneticisi (CoreGraphics & Quartz)]
-        ScreenCap[Ekran Yakalama (MSS / CoreGraphics)]
-        Tunnel[Bore İzole Ters Tünel (VPS)]
-        
+    subgraph Masaüstü Sunucu ["Masaüstü Sunucu (Windows 11 & macOS / PyQt6)"]
+        WSServer[TLS WSS Sunucusu (Port 8765)]
+        mDNS[Zeroconf / Bonjour (_macremote._tcp, proto=2)]
+        InputCtrl[Girdi Katmanı (Win32 SendInput / Quartz)]
+        ScreenCap[Thread-Safe Ekran Yakalama (mss)]
+        Relay[Pro WSS Relay Köprüsü (Caddy Let's Encrypt)]
+
         WSServer --> InputCtrl
         WSServer --> ScreenCap
-        Tunnel -.-> WSServer
+        Relay -.-> WSServer
     end
 
-    iOS_WS <==>|JSON Mesajları + İkili JPEG Kareleri| WSServer
-    Droid_WS <==>|JSON Mesajları + İkili JPEG Kareleri| WSServer
+    iOS_WS <==>|Şifreli wss:// JSON + JPEG Kareleri| WSServer
+    Droid_WS <==>|Şifreli wss:// JSON + JPEG Kareleri| WSServer
 ```
 
 ---
 
-## 📡 WebSocket Protokol Tanımı
+## 📡 WebSocket Protokol v2 (`wss://`)
 
-Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765** portu üzerinden kalıcı bir WebSocket bağlantısı (`ws://` yerel ağda veya WAN tüneliyle `ws://`) ve hafif JSON yükleriyle gerçekleşir:
+Mobil istemciler ile masaüstü sunucu arasındaki tüm iletişim yalnızca TLS şifreli WebSocket (`wss://`) üzerinden yerel ağda **8765** portundan veya Pro WAN WSS Relay için **:443** üzerinden gerçekleşir.
 
-### 1. Kimlik Doğrulama El Sıkışması
+### 1. mDNS Keşif Üstverisi (`_macremote._tcp.local.`)
+- `proto=2`
+- `tls=1`
+- `pin_len=6`
+- `os=windows|macos`
+- `fp=<64-hex-sha256>`
+
+### 2. Kimlik Doğrulama El Sıkışması (6 Haneli PIN + Cihaz Kimliği)
 ```json
 {
   "type": "auth",
-  "pin": "4530"
+  "proto": 2,
+  "pin": "482910",
+  "device_id": "a7f3c91d..."
 }
 ```
+Hatalı denemelerde artan süreli kilit (`5` / `10` / `15+` → `30 sn` / `120 sn` / `900 sn`) uygulanır ve `remaining_attempts` ile `retry_after` döndürülür.
 
-### 2. Bağıl Fare Hareketi
+### 3. Bağıl Fare Hareketi
 ```json
 {
   "type": "mouse_move",
@@ -68,14 +78,14 @@ Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765*
 }
 ```
 
-### 3. Tıklama ve Sürükleme
+### 4. Tıklama ve Sürükleme
 - Sol Tık: `{"type": "mouse_click", "button": "left"}`
 - Sağ Tık: `{"type": "mouse_click", "button": "right"}`
 - Sürükleme Başlangıcı: `{"type": "mouse_drag_begin"}`
 - Sürükleme Hareketi: `{"type": "mouse_drag_move", "dx": 10.0, "dy": 5.0}`
 - Sürükleme Bitişi: `{"type": "mouse_drag_end"}`
 
-### 4. Kaydırma
+### 5. Kaydırma
 ```json
 {
   "type": "mouse_scroll",
@@ -84,7 +94,7 @@ Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765*
 }
 ```
 
-### 5. Klavye Girişi
+### 6. Klavye Girişi
 ```json
 {
   "type": "key_press",
@@ -92,7 +102,7 @@ Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765*
 }
 ```
 
-### 6. Medya ve Ses Kontrolleri
+### 7. Medya ve Ses Kontrolleri
 ```json
 {
   "type": "media_control",
@@ -101,7 +111,7 @@ Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765*
 ```
 *(Desteklenen eylemler: `play_pause`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `forward_10s`, `rewind_10s`)*
 
-### 7. Dinamik Ekran Kalite Kademeleri
+### 8. Dinamik Ekran Kalite Kademeleri
 ```json
 {
   "type": "set_quality",

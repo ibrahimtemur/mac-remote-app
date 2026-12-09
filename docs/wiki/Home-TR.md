@@ -1,25 +1,22 @@
-# 🍏 Mac Remote Wiki'ye Hoş Geldiniz
+# 🖥️ Desktop Remote Wiki'ye Hoş Geldiniz
 
 <p align="center">
   <a href="Home"><b>🇬🇧 English</b></a> •
   <a href="Home-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-**Mac Remote**, **iPhone, iPad veya Android** cihazınızı macOS için donanım düzeyinde güçlü bir kablosuz dokunmatik yüzeye (trackpad), klavyeye ve sunum kumandasına dönüştüren sıfır yapılandırmalı bir uzaktan kontrol paketidir.
-
-İster bir toplantı odasında sunum yapın, ister koltuğunuzda film izleyin, ister uzaktan çalışın; Mac Remote ultra düşük gecikme süresi ve yerel macOS entegrasyonuyla anında kontrol sağlar.
+**Desktop Remote**, **iPhone, iPad veya Android** cihazınızı **Windows 11 ve macOS** için donanım düzeyinde şifreli bir kablosuz dokunmatik yüzeye (trackpad), klavyeye, medya kumandasına ve canlı ekran yansıtıcısına dönüştüren uzaktan kontrol paketidir.
 
 ---
 
 ## 🚀 Öne Çıkan Özellikler
 
-- **⚡ Anında Keşif (Sıfır Kurulum):** Hem iOS (`NWBrowser`) hem de Android (`NsdManager`) üzerinde mDNS / Bonjour protokolleri ile yerel Wi-Fi ağındaki Mac sunucusunu otomatik algılama.
-- **🖐️ Doğal Çoklu Dokunma (Multi-Touch) Hareketleri:** Hassas imleç kontrolü, iki parmakla akıcı kaydırma, sağ tıklama, çift dokunup sürükleme ve metin seçimi.
-- **🖥️ Gerçek Zamanlı Ekran Akışı:** Ayarlanabilir kalitede (Hızlı 800p'den Ultra HD 2200p'ye) canlı masaüstü ekran önizlemesi.
-- **⌨️ Entegre Klavye & Kısayollar:** Tam mobil klavye girişi, boşluk, geri silme, enter ve özel fonksiyon tuşları.
-- **🌐 Küresel İnternet Erişimi:** Modem port ayarı gerekmeden Bore (`ws://`) ve anlık dinamik QR kod üretimi üzerinden uzaktan erişim.
-- **🔒 Gizlilik Odaklı & Apple Onaylı:** Tüm yerel iletişimler yerel ağınızda (LAN) kalır. macOS sunucusu resmi Apple Developer ID ile imzalanmış ve Apple tarafından taranıp onaylanmıştır (Notarized).
-- **🌐 Çift Dilli Arayüz:** Hem **Türkçe** hem de **İngilizce** için kalıcı dil tercihli tam yerel destek.
+- **🖥️ Çapraz Platform Sunucu (Windows 11 & macOS):** Windows 11'de yerel Win32 `SendInput` (HiDPI & Unicode) ve macOS'ta CoreGraphics (`Quartz`) desteği.
+- **⚡ Anında Keşif (Sıfır Kurulum):** iOS (`NWBrowser`) ve Android (`NsdManager`) üzerinde mDNS / Bonjour (`_macremote._tcp.local.`, `proto=2`) ile yerel Wi-Fi'daki bilgisayarı otomatik bulma.
+- **🔒 Zorunlu TLS (`wss://`) & 6 Haneli PIN:** SHA-256 sertifika sabitleme / TOFU doğrulaması ve 5 hatalı denemede artan süreli kilit korumalı 6 haneli PIN.
+- **🖥️ Canlı Ekran Yansıtma (800p – 2200p):** 4 çözünürlük kademesi (**800p**, **1200p**, **1600p**, **2200p**), yatay tam ekran ve taşınabilir dokunmatik çekmece.
+- **🌐 Ücretsiz LAN + Pro WAN WSS Relay:** Hesap gerektirmeyen %100 ücretsiz yerel Wi-Fi kontrolü (trackpad üzerinde sıfır reklam) ve isteğe bağlı Pro aboneler için Caddy Let's Encrypt `wss://` Relay + 6 karakterli Device Link.
+- **🌐 Çift Dilli Dark & Light Arayüz:** Masaüstü, iOS ve Android genelinde eksiksiz Türkçe ve İngilizce desteği.
 
 ---
 
@@ -27,15 +24,16 @@
 
 | Bölüm | Açıklama |
 | :--- | :--- |
-| [📦 **Kurulum & Başlangıç**](Installation-and-Setup-TR) | macOS (DMG), iOS (App Store/TestFlight) ve Android için adım adım kurulum ve izinler. |
-| [🌐 **Uzaktan Erişim & WAN Tüneli**](Remote-Access-and-WAN-TR) | Harici internet bağlantısı, ters tünel ve QR kod ile eşleştirme. |
-| [🖐️ **Hareketler & Kontroller**](Gestures-and-Controls-TR) | Dokunma hareketleri, klavye kullanımı ve sunum kısayolları. |
-| [🔧 **Sorun Giderme & SSS**](Troubleshooting-and-FAQ-TR) | Bağlantı sorunları, güvenlik duvarı engelleri ve izin çözümleri. |
-| [🏗️ **Mimari & Protokoller**](Architecture-and-Development-TR) | WebSocket JSON protokolleri, çok platformlu sistem mimarisi ve teknik detaylar. |
+| [📦 **Kurulum & Başlangıç**](Installation-and-Setup-TR) | Windows 11, macOS, iOS ve Android kurulum adımları, izinler ve QR/PIN eşleştirme. |
+| [🌐 **Uzaktan Erişim & WAN Relay**](Remote-Access-and-WAN-TR) | Pro WAN şifreli WSS Relay ve 6 karakterli Device Link kurulumu. |
+| [🖐️ **Hareketler & Kontroller**](Gestures-and-Controls-TR) | Çoklu dokunma hareketleri, klavye kısayolları, medya çubuğu ve kalite kademeleri. |
+| [🔧 **Sorun Giderme & SSS**](Troubleshooting-and-FAQ-TR) | Güvenlik duvarı kuralları, TOFU onayı, UAC uyarısı, PIN kilidi ve izin çözümleri. |
+| [🏗️ **Mimari & Protokoller**](Architecture-and-Development-TR) | v2.0 `wss://` protokol özeti, mDNS TXT üstverisi ve güvenlik sınırları. |
 
 ---
 
 ## 📱 Desteklenen Platformlar
-- **macOS Sunucu:** macOS Monterey (12.0) veya üzeri (Apple Silicon M1/M2/M3/M4 & Intel), resmi imzalı ve Notarize edilmiş `.dmg` paketiyle.
-- **iOS İstemci:** iOS 16.0 veya üzeri (iPhone ve iPad için yerel SwiftUI).
-- **Android İstemci:** Android 8.0 (API 26) ile Android 16 (API 36+) arası tüm sürümler, tabletler ve katlanabilir cihazlar.
+- **Windows 11 Sunucu:** Windows 10/11 (x64) — `DesktopRemote-Setup-2.0.0.exe` kurulum paketi veya taşınabilir `.zip`.
+- **macOS Sunucu:** macOS Monterey (12.0)+ (Apple Silicon & Intel) — `DesktopRemote-v2.0.0.dmg` veya App Store `.pkg`.
+- **iOS İstemci:** iOS / iPadOS 16.0+ (SwiftUI).
+- **Android İstemci:** Android 8.0 (API 26) – Android 16 (API 36+).

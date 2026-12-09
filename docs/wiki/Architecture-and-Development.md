@@ -5,7 +5,7 @@
   <a href="Architecture-and-Development-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-This document details the internal multi-platform architecture, network protocols, and data structures for Mac Remote.
+This document outlines the v2.0 multi-platform architecture, mandatory TLS (`wss://`) transport, and WebSocket JSON protocol used by **Desktop Remote**.
 
 ---
 
@@ -14,52 +14,62 @@ This document details the internal multi-platform architecture, network protocol
 ```mermaid
 graph TD
     subgraph iOS App ["iOS Client (SwiftUI)"]
-        iOS_UI[Touchpad Screen / Gestures]
+        iOS_UI[Touchpad & Live Screen]
         iOS_Discovery[Bonjour Browser (Network.framework)]
-        iOS_WS[WebSocketClient (URLSessionWebSocketTask)]
+        iOS_WS[WSS Client (TLS Pinning / TOFU)]
         iOS_UI --> iOS_WS
         iOS_Discovery --> iOS_WS
     end
 
     subgraph Android App ["Android Client (Jetpack Compose)"]
-        Droid_UI[Touchpad Screen / Gestures]
+        Droid_UI[Touchpad & Live Screen]
         Droid_Discovery[DiscoveryManager (mDNS NsdManager)]
-        Droid_WS[WebSocketClient (OkHttp)]
+        Droid_WS[OkHttp WSS Client (TLS Pinning / TOFU)]
         Droid_UI --> Droid_WS
         Droid_Discovery --> Droid_WS
     end
 
-    subgraph macOS Host ["macOS Server (PyQt6 + Asyncio)"]
-        WSServer[WebSocket Server (Port 8765)]
-        mDNS[Zeroconf / Bonjour Service (_macremote._tcp)]
-        InputCtrl[Input Controller (CoreGraphics & Quartz)]
-        ScreenCap[Screen Capture (MSS / CoreGraphics)]
-        Tunnel[Bore Isolated Reverse Tunnel (VPS)]
-        
+    subgraph Desktop Host ["Desktop Server (Windows 11 & macOS / PyQt6)"]
+        WSServer[TLS WSS Server (Port 8765)]
+        mDNS[Zeroconf / Bonjour (_macremote._tcp, proto=2)]
+        InputCtrl[Input Backend (Win32 SendInput / Quartz)]
+        ScreenCap[Thread-Safe Screen Capture (mss)]
+        Relay[Pro WSS Relay Bridge (Caddy Let's Encrypt)]
+
         WSServer --> InputCtrl
         WSServer --> ScreenCap
-        Tunnel -.-> WSServer
+        Relay -.-> WSServer
     end
 
-    iOS_WS <==>|JSON Messages + Binary JPEG Frames| WSServer
-    Droid_WS <==>|JSON Messages + Binary JPEG Frames| WSServer
+    iOS_WS <==>|Encrypted wss:// JSON + JPEG Frames| WSServer
+    Droid_WS <==>|Encrypted wss:// JSON + JPEG Frames| WSServer
 ```
 
 ---
 
-## 📡 WebSocket Protocol Specification
+## 📡 WebSocket Protocol v2 (`wss://`)
 
-All control communications between mobile clients and the macOS server occur over a persistent WebSocket connection (`ws://` on LAN or `ws://` via dedicated WAN reverse tunnel) on port **8765** using lightweight JSON payloads:
+All control communication between mobile clients and the desktop server runs exclusively over TLS-encrypted WebSockets (`wss://`) on port **8765** (LAN) or via `:443` (Pro WAN WSS Relay).
 
-### 1. Authentication Handshake
+### 1. mDNS Discovery Metadata (`_macremote._tcp.local.`)
+- `proto=2`
+- `tls=1`
+- `pin_len=6`
+- `os=windows|macos`
+- `fp=<64-hex-sha256-spki-or-cert>`
+
+### 2. Authentication Handshake (6-Digit PIN + Device ID)
 ```json
 {
   "type": "auth",
-  "pin": "4530"
+  "proto": 2,
+  "pin": "482910",
+  "device_id": "a7f3c91d..."
 }
 ```
+Failed attempts trigger progressive lockouts (`5` / `10` / `15+` → `30s` / `120s` / `900s`) returning `remaining_attempts` and `retry_after`.
 
-### 2. Relative Mouse Move
+### 3. Relative Mouse Move
 ```json
 {
   "type": "mouse_move",
@@ -68,14 +78,14 @@ All control communications between mobile clients and the macOS server occur ove
 }
 ```
 
-### 3. Mouse Clicks & Dragging
+### 4. Mouse Clicks & Dragging
 - Left Click: `{"type": "mouse_click", "button": "left"}`
 - Right Click: `{"type": "mouse_click", "button": "right"}`
 - Drag Begin: `{"type": "mouse_drag_begin"}`
 - Drag Move: `{"type": "mouse_drag_move", "dx": 10.0, "dy": 5.0}`
 - Drag End: `{"type": "mouse_drag_end"}`
 
-### 4. Scrolling
+### 5. Scrolling
 ```json
 {
   "type": "mouse_scroll",
@@ -84,7 +94,7 @@ All control communications between mobile clients and the macOS server occur ove
 }
 ```
 
-### 5. Keyboard Input
+### 6. Keyboard Input
 ```json
 {
   "type": "key_press",
@@ -92,7 +102,7 @@ All control communications between mobile clients and the macOS server occur ove
 }
 ```
 
-### 6. Media Controls
+### 7. Media Controls
 ```json
 {
   "type": "media_control",
@@ -101,7 +111,7 @@ All control communications between mobile clients and the macOS server occur ove
 ```
 *(Supported actions: `play_pause`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `forward_10s`, `rewind_10s`)*
 
-### 7. Dynamic Screen Stream Tiers
+### 8. Dynamic Screen Stream Tiers
 ```json
 {
   "type": "set_quality",

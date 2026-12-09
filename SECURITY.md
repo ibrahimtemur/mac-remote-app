@@ -1,42 +1,49 @@
 # Security Policy
 
-## ⚠️ Security Overview for Mac Remote
+## ⚠️ Security Overview for Desktop Remote
 
-Because **Mac Remote** provides hardware-level remote control capabilities (mouse emulation, keystrokes, screen capturing, and system shortcuts) over your Mac from an Android device, security and responsible disclosure are our highest priorities.
+Because **Desktop Remote** provides hardware-level remote control capabilities (mouse emulation, keystrokes, live screen capture, and system shortcuts) over your **Windows 11** or **macOS** computer from iOS and Android devices, security and responsible disclosure are our highest priorities.
 
 ---
 
 ## 🛡️ Supported Versions
 
-We release patches and security fixes for the following versions:
+We release security fixes and updates for the following versions:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+| Version | Supported |
+| :--- | :--- |
+| `2.0.x` | :white_check_mark: Supported |
+| `< 2.0` | :x: End of Life (upgrade to v2.0.0+ required for mandatory TLS & 6-digit PIN) |
 
 ---
 
-## 🔒 Security Architecture & Best Practices
+## 🔒 v2.0 Security Architecture
 
-1. **PIN Authentication:**
-   - Every connection session requires a dynamic 4-digit PIN generated on the Mac server GUI.
-   - Unauthenticated clients cannot control the cursor, send keystrokes, or view the screen feed.
+1. **Mandatory Encrypted Transport (`wss://`):**
+   - All LAN and WAN WebSocket connections enforce TLS 1.2+ (`wss://`). Unencrypted plain connections are rejected on both Android (`usesCleartextTraffic="false"`) and iOS (App Transport Security enabled).
+   - Desktop hosts generate a persistent ECDSA P-256 certificate (`server.crt` / `server.key`) and advertise its SHA-256 fingerprint via mDNS TXT (`proto=2`, `fp=...`) and QR payloads.
+   - Manual LAN IP connections enforce **Trust-On-First-Use (TOFU)** fingerprint verification before sending any PIN or input command.
 
-2. **Network Boundaries:**
-   - **Local Area Network (LAN):** By default, Mac Remote operates strictly on your private local network via mDNS and WebSocket (`ws://`). Never expose port `8765` directly to the public internet without an encrypted tunnel.
-   - **Remote Internet Access (WAN Tunnel):** When enabled, traffic is tunneled through an isolated, authenticated reverse TCP tunnel (Bore) hosted on private cloud infrastructure. Each session requires dynamic 4-digit PIN authentication. Never share your remote address or PIN with untrusted parties.
+2. **6-Digit CSPRNG PIN & Brute-Force Lockout:**
+   - Every session generates a cryptographically random 6-digit PIN (`secrets`) verified with constant-time `hmac.compare_digest`.
+   - `PinRateLimiter` enforces progressive lockouts across `(peer_ip, device_id)`, `peer_ip`, and global failure counters (5 / 10 / 15+ failed attempts → 30s / 120s / 900s lockout).
 
-3. **macOS Accessibility Sandbox:**
-   - The Mac server requires explicit user approval under **macOS System Settings > Privacy & Security > Accessibility** to dispatch synthetic input events. It does not circumvent or alter macOS security boundaries.
+3. **Pro WAN WSS Relay & OS Keyring Storage:**
+   - Remote internet access routes exclusively over Let's Encrypt HTTPS/WSS (`:443`) terminated by Caddy in front of the isolated `desktop-remote-relay` service. Legacy plain tunnels are decommissioned and blocked.
+   - Linked desktop refresh tokens (`desktop_refresh_token`) are stored in the operating system's secure vault (`Windows Credential Manager` or `macOS Keychain` via `keyring`) — never in plaintext files.
+   - Users can revoke all linked hosts and delete their Firebase account at any time via **Settings → Delete Account** (`DELETE /v1/account/devices`).
+
+4. **Operating System Privilege Boundaries:**
+   - **Windows 11:** The Inno Setup installer adds an inbound Windows Defender Firewall rule scoped exclusively to the **Private** network profile (`TCP 8765`). Elevated UAC/UIPI windows are never bypassed silently.
+   - **macOS:** Requires explicit user approval under **System Settings > Privacy & Security > Accessibility** and **Screen Recording**.
 
 ---
 
 ## 🚨 Reporting a Vulnerability
 
-If you discover a security vulnerability or concern within Mac Remote:
+If you discover a security vulnerability in **Desktop Remote**:
 
-1. **DO NOT** disclose the issue publicly (e.g., via GitHub Issues, public tweets, or forums) before it has been addressed.
-2. Please submit a confidential report via **GitHub Security Advisories** (found under the `Security` tab of the repository) or contact the project maintainers directly.
-3. Include detailed steps to reproduce the issue, proof of concept (PoC), and affected versions/platforms.
-4. We acknowledge receipt within **48 hours** and aim to provide an update or patch within **7 business days**.
+1. **DO NOT** disclose the issue publicly (GitHub Issues, social media, or forums) before a fix is released.
+2. Submit a confidential report via **GitHub Security Advisories** or email **`ibrahimtemur847@gmail.com`** directly.
+3. Include detailed reproduction steps, affected platform/version (`Windows 11`, `macOS`, `iOS`, `Android`, or `Relay`), and impact assessment.
+4. We acknowledge reports within **48 hours** and target coordinated remediation within **7 business days**.

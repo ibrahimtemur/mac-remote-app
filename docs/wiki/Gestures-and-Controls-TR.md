@@ -5,7 +5,7 @@
   <a href="Gestures-and-Controls-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Mac Remote mobil arayüzü, fiziksel Apple Magic Trackpad deneyimini birebir sunacak şekilde tasarlanmıştır.
+**Desktop Remote** mobil arayüzü, hem **Windows 11** hem de **macOS** için hassas trackpad ergonomisini hızlı klavye ve medya kontrolleriyle birleştirir.
 
 ---
 
@@ -13,46 +13,43 @@ Mac Remote mobil arayüzü, fiziksel Apple Magic Trackpad deneyimini birebir sun
 
 | Hareket | Eylem | Açıklama |
 | :--- | :--- | :--- |
-| **Tek Parmak Kaydırma** | İmleç Hareketi | İvme yumuşatmalı akıcı imleç hareketi. |
-| **Tek Parmak Dokunma** | Sol Tık | Hafif titreşimli (haptik) geri bildirimle sol tıklama. |
-| **İki Parmak Dokunma** | Sağ Tık | macOS bağlam menülerini (sağ tık) açar. |
-| **İki Parmak Kaydırma** | Sayfa Kaydırma | Dikey ve yatay pürüzsüz doğal sayfa kaydırma. |
+| **Tek Parmak Kaydırma** | İmleç Hareketi | Çoklu monitör ve HiDPI uyumlu akıcı imleç hareketi. |
+| **Tek Parmak Dokunma** | Sol Tık | Hafif haptik geri bildirimli sol tıklama. |
+| **İki Parmak Dokunma** | Sağ Tık | Windows ve macOS bağlam menülerini açar. |
+| **İki Parmak Kaydırma** | Sayfa Kaydırma | Dikey ve yatay akıcı sayfa kaydırma. |
 | **Çift Dokunup Sürükleme** | Sürükle & Bırak | Pencereleri, dosyaları veya seçimleri tutup taşır. |
-| **Seçim Modu** | Metin Seçimi | **Metin Seç** butonuna basıp ardından metin üzerinde sürükleyerek vurgulama. |
+| **Seçim Modu** | Metin Seçimi | **Metin Seç** anahtarına basıp metin üzerinde sürükleyerek vurgulama. |
 
 ---
 
 ## 🎛️ Fiziksel Butonlar
 Dokunmatik alanın altındaki kısayol butonları:
 - **Sol Tık:** Standart ana tıklama.
-- **Çift Tık:** Dosyaları açmak veya tüm kelimeyi seçmek için hızlı çift tıklama.
+- **Çift Tık:** Hızlı çift tıklama.
 - **Sağ Tık:** Bağlam menüsü tıklaması.
-- **Yukarı / Aşağı Kaydır:** Tek kademeli fare tekerleği kaydırması.
+- **Yukarı / Aşağı Kaydır:** Tek kademeli tekerlek kaydırması.
 
 ---
 
 ## ⌨️ Klavye Girişi
 Aksiyon çubuğundaki **Klavye** simgesine dokunun:
-- Telefonunuzun yerel klavyesini açarak Mac'inize metin gönderin.
-- Hızlı yardımcı tuşlar:
-  - **Space (`␣ Space`)**
-  - **Backspace (`⌫ Backspace`)**
-  - **Enter (`⏎ Enter`)**
-  - **Escape (`Esc`)**
+- Windows 11 ve macOS'ta Türkçe karakterler ve emojiler dahil tam Unicode metin gönderin.
+- Hızlı yardımcı tuşlar: **Space (`␣`)**, **Backspace (`⌫`)**, **Enter (`⏎`)**, **Escape (`Esc`)**.
 
 ---
 
 ## 🎬 Medya & Sunum Kontrolleri
-- **Oynat / Durdur:** Spotify, Apple Music, YouTube, VLC gibi oynatıcıları uzaktan kontrol edin.
-- **Önceki / Sonraki Parça:** Parçalar veya sunum slaytları arasında geçiş yapın.
-- **10sn Geri / 10sn İleri:** Video ve müziklerde 10 saniye atlayın.
-- **Ses Aç / Kıs / Sessiz:** macOS ana sistem ses seviyesini yönetin.
+Yerel Windows 11 ve macOS medya tuşlarını tetikler:
+- **Oynat / Durdur**
+- **Önceki / Sonraki Parça** (medya veya sunum slaytları)
+- **10sn Geri / 10sn İleri**
+- **Ses Aç / Kıs / Sessiz**
 
 ---
 
 ## 🖥️ Ekran Akışı & Kalite Seçenekleri
-Üst çubuktaki **HD Kalite** simgesine dokunarak çözünürlüğü seçin:
-- **⚡ Düşük (800p):** En düşük veri kullanımı ve ultra düşük gecikme süresi (Zayıf Wi-Fi veya mobil veri için ideal).
-- **⚖️ Orta (1200p):** Günlük kullanım için dengeli performans.
-- **✨ Yüksek (1600p):** Keskin metin okunabilirliği ve net görüntü.
-- **💎 Ultra HD (2200p):** Maksimum detay ve kristal netliğinde Retina kalitesi.
+Üst çubuktaki **HD Kalite** menüsünden çözünürlüğü anlık değiştirin:
+- **⚡ Düşük (800p):** En düşük veri kullanımı ve minimum gecikme.
+- **⚖️ Orta (1200p):** Günlük kullanım ve WAN Relay için dengeli varsayılan.
+- **✨ Yüksek (1600p):** Kodlama ve belgeler için net metin okunabilirliği.
+- **💎 Ultra HD (2200p):** Maksimum Retina/4K detay.

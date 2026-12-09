@@ -1,33 +1,34 @@
-# 🗺️ Mac Remote — Project Roadmap
+# 🗺️ Desktop Remote — Project Roadmap
 
-This document outlines upcoming architectural enhancements, features, and platform-specific polish planned for future releases of Mac Remote.
+This document outlines upcoming architectural enhancements and features planned for **Desktop Remote** following the **v2.0.0** cross-platform release.
 
 ---
 
-## 🚀 Near-Term Roadmap (Post v1.4.0)
+## ✅ Completed in v2.0.0
+- Cross-platform Desktop Server for **Windows 11** (`SendInput` HiDPI/Unicode + Inno Setup) and **macOS** (`Quartz` + `.dmg`/`.pkg`).
+- Mandatory TLS (`wss://`) with ECDSA P-256 SHA-256 certificate pinning and TOFU verification.
+- Cryptographic **6-digit PIN** with 5-attempt exponential brute-force lockout.
+- Pro WAN **WSS Relay** (Caddy Let's Encrypt TLS) with 6-character **Device Link** and OS Keyring token storage.
+- Unified **Dark & Light** design system across Desktop, iOS, and Android with instant **EN / TR** localization.
+- Store compliance: Google AdMob + UMP Consent, RevenueCat / StoreKit 2 Pro subscriptions, Sign in with Apple, and In-App Account Deletion.
+
+---
+
+## 🚀 Near-Term Roadmap (v2.1+)
 
 ### 1. WebRTC P2P Direct Connection (High Priority)
-- **Goal:** Replace reverse TCP tunnel (bore) with direct peer-to-peer WebRTC DataChannels for WAN mirroring and trackpad control.
-- **Benefits:** Ultra-low latency (~5–20ms instead of 30–80ms relay latency), reduced VPS bandwidth requirements.
-- **Architecture:** 
-  - Lightweight signaling via WebSocket on Oracle Cloud VPS.
-  - Public STUN (`stun:stun.l.google.com:19302`) + free TURN fallback (OpenRelay / Metered.ca).
-  - Python `aiortc` backend on macOS + native WebRTC in Swift and Kotlin.
+- **Goal:** Upgrade Pro WAN sessions from centralized WSS Relay forwarding to direct peer-to-peer WebRTC DataChannels whenever NAT traversal succeeds.
+- **Benefits:** Ultra-low latency (~5–20 ms) and reduced VPS relay bandwidth load.
+- **Architecture:** Reuse the existing WSS Relay signaling channel with public STUN and fallback TURN relay, backed by `aiortc` on desktop and native WebRTC on iOS/Android.
 
-### 2. Camera-Based QR Code Auto-Connect
-- **Goal:** Allow mobile clients (iOS / iPadOS / Android) to scan the WAN connection QR code displayed on the Mac app.
-- **Details:** Automatically fills in the remote host address and initiates connection dialog with zero typing needed.
+### 2. Multi-Monitor Selector (Windows 11 & macOS)
+- **Goal:** Allow switching live screen capture between individual physical displays or viewing the combined virtual desktop.
 
-### 3. Adaptive Tablet Layout (iPadOS & Android Tablets)
-- **Goal:** Optimize the connection and control screens for large screens (iPad, Android tablets, foldables).
-- **Details:** Replace the single-column centered mobile view with a dual-pane or adaptive grid layout that takes full advantage of wide displays.
+### 3. Biometric Quick Unlock (Face ID / Touch ID / Android BiometricPrompt)
+- **Goal:** Allow trusted previously paired devices to unlock reconnection sessions seamlessly with device biometrics.
 
-### 4. Cross-Platform Design System & Brand Harmony
-- **Goal:** Unify the visual aesthetic between iOS (monochrome, system frosted glass) and Android (Material 3 dynamic color scheme) for a consistent brand presence.
+### 4. Low-Latency Desktop Audio Streaming
+- **Goal:** Optional Opus audio streaming from Windows 11 and macOS hosts to the connected mobile device during media playback.
 
----
-
-## 📋 Changelog Milestones
-- **v1.4.0:** Migrated WAN architecture from Ngrok to self-hosted Bore tunnel on Oracle Cloud Always Free VPS with integrated QR code display.
-- **v1.3.0:** Fullscreen movable trackpad overlay, iPad full-width connection card, Notarized macOS universal DMG.
-- **v1.2.0:** Live screen streaming, multi-language support (TR/EN), haptic feedback.
+### 5. Bluetooth LE Offline Fallback
+- **Goal:** Basic trackpad and media control fallback when Wi-Fi networks are unavailable.

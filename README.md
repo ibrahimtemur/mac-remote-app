@@ -1,27 +1,28 @@
 <div align="center">
 
-# 🍎 Mac Remote
+# 🖥️ Desktop Remote
 
-### Ultra-Low-Latency Wireless Trackpad, Keyboard & Live Screen Mirror for macOS, from iOS (iPhone & iPad) and Android Devices
+### Ultra-Low-Latency Encrypted Wireless Trackpad, Keyboard & Live Screen Mirror for Windows 11 & macOS, from iOS (iPhone & iPad) and Android Devices
 
 <p align="center">
   <a href="README.md"><img src="https://flagcdn.com/w20/gb.png" width="20" alt="EN"> <b>English</b></a> •
   <a href="README.tr.md"><img src="https://flagcdn.com/w20/tr.png" width="20" alt="TR"> <b>Türkçe</b></a>
 </p>
 
-[![Release](https://img.shields.io/badge/Release-v1.5.0-blue?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iOS%20%7C%20Android-black?style=for-the-badge&logo=apple)](https://github.com/ibrahimtemur/mac-remote-app)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Documentation Wiki](https://img.shields.io/badge/Documentation-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote)
-[![Download on the App Store](https://img.shields.io/badge/App_Store-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/desktop-remote/id6812348430)
+[![Download on the App Store](https://img.shields.io/badge/App_Store-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr)
+[![Get it from Microsoft](https://img.shields.io/badge/Microsoft_Store-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://apps.microsoft.com/detail/9MWQBN375TSJ)
 
 <br/>
 
-Turn your **iPhone, iPad or Android** device into a high-precision, hardware-level wireless trackpad, media remote, keyboard and crystal-clear live screen mirror for macOS, over both local Wi-Fi (LAN) and the Internet (WAN).
+Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-level wireless trackpad, media remote, quick keyboard, and crystal-clear live screen mirror for **Windows 11 and macOS**, over encrypted local Wi-Fi (LAN) and optional Pro Internet Relay (WAN).
 
-[Features](#features) • [How It Works](#how-it-works) • [Installation](#installation) • [Security](#security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki)
+[Features](#-key-features) • [Screenshots](#-screenshots) • [How It Works](#-architecture--how-it-works) • [Installation](#-installation) • [Security](#-security) • [Wiki](https://github.com/ibrahimtemur/mac-remote-app/wiki) • [Privacy Policy](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html)
 
 </div>
 
@@ -30,156 +31,160 @@ Turn your **iPhone, iPad or Android** device into a high-precision, hardware-lev
 ## 📸 Screenshots
 
 <div align="center">
-  <h3><img src="https://flagcdn.com/w40/gb.png" width="24" alt="EN"> English Interface</h3>
+  <h3>🖥️ Desktop Server Control Panel (Windows 11 &amp; macOS)</h3>
   <table>
     <tr>
-      <td align="center"><b>1. Mobile Discovery & Connection</b></td>
-      <td align="center"><b>2. Trackpad, Mirroring & Quality</b></td>
-      <td align="center"><b>3. macOS Server Control Panel</b></td>
+      <td align="center"><b><img src="https://flagcdn.com/w20/gb.png" width="16" alt="EN"> English</b></td>
+      <td align="center"><b><img src="https://flagcdn.com/w20/tr.png" width="16" alt="TR"> Türkçe</b></td>
     </tr>
     <tr>
-      <td align="center" valign="top"><img src="screenshots/en1.png" alt="Connection Screen (EN)" width="230"/></td>
-      <td align="center" valign="top"><img src="screenshots/en2.png" alt="Trackpad & Live Screen (EN)" width="230"/></td>
-      <td align="center" valign="top"><img src="screenshots/mac_server_en.png" alt="macOS Server GUI (EN)" width="280"/></td>
+      <td align="center" valign="top"><img src="screenshots/desktop_server_en.png" alt="Desktop Server GUI (EN)" width="380"/></td>
+      <td align="center" valign="top"><img src="screenshots/desktop_server_tr.png" alt="Desktop Server GUI (TR)" width="380"/></td>
     </tr>
   </table>
 
-  <h3><img src="https://flagcdn.com/w40/tr.png" width="24" alt="TR"> Turkish Interface</h3>
+  <h3><img src="https://flagcdn.com/w40/gb.png" width="22" alt="EN"> Mobile App — English Interface</h3>
   <table>
     <tr>
-      <td align="center"><b>1. Device Discovery & Connection</b></td>
-      <td align="center"><b>2. Trackpad, Screen & Quality Menu</b></td>
-      <td align="center"><b>3. macOS Server Control Panel</b></td>
+      <td align="center"><b>1. Connect &amp; Pro WAN</b></td>
+      <td align="center"><b>2. Trackpad &amp; Live Preview</b></td>
+      <td align="center"><b>3. Media &amp; Quick Keyboard</b></td>
+      <td align="center"><b>4. Setup Guide</b></td>
     </tr>
     <tr>
-      <td align="center" valign="top"><img src="screenshots/tr1.png" alt="Connection Screen (TR)" width="230"/></td>
-      <td align="center" valign="top"><img src="screenshots/tr2.png" alt="Trackpad & Live Screen (TR)" width="230"/></td>
-      <td align="center" valign="top"><img src="screenshots/mac_server_tr.png" alt="macOS Server GUI (TR)" width="280"/></td>
+      <td align="center" valign="top"><img src="screenshots/en_connect.png" alt="Connection &amp; Pro WAN Screen (EN)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/en_trackpad.png" alt="Trackpad &amp; 16:9 Live Preview (EN)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/en_media_keyboard.png" alt="Media &amp; Quick Keyboard (EN)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/en_guide.png" alt="Help &amp; Setup Guide (EN)" width="190"/></td>
+    </tr>
+  </table>
+
+  <h3><img src="https://flagcdn.com/w40/tr.png" width="22" alt="TR"> Mobile App — Turkish Interface</h3>
+  <table>
+    <tr>
+      <td align="center"><b>1. Connect &amp; Pro WAN</b></td>
+      <td align="center"><b>2. Trackpad &amp; Live Preview</b></td>
+      <td align="center"><b>3. Media &amp; Quick Keyboard</b></td>
+      <td align="center"><b>4. Setup Guide</b></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top"><img src="screenshots/tr_connect.png" alt="Connection &amp; Pro WAN Screen (TR)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/tr_trackpad.png" alt="Trackpad &amp; 16:9 Live Preview (TR)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/tr_media_keyboard.png" alt="Media &amp; Quick Keyboard (TR)" width="190"/></td>
+      <td align="center" valign="top"><img src="screenshots/tr_guide.png" alt="Help &amp; Setup Guide (TR)" width="190"/></td>
+    </tr>
+  </table>
+
+  <h3>📱 iPadOS Adaptive Layout (13-inch)</h3>
+  <table>
+    <tr>
+      <td align="center"><b><img src="https://flagcdn.com/w20/gb.png" width="16" alt="EN"> English (iPadOS)</b></td>
+      <td align="center"><b><img src="https://flagcdn.com/w20/tr.png" width="16" alt="TR"> Türkçe (iPadOS)</b></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top"><img src="screenshots/ipad_en_trackpad.png" alt="iPadOS Trackpad &amp; Live Preview (EN)" width="300"/></td>
+      <td align="center" valign="top"><img src="screenshots/ipad_tr_trackpad.png" alt="iPadOS Trackpad &amp; Live Preview (TR)" width="300"/></td>
     </tr>
   </table>
 </div>
 
 ---
 
-<a id="features"></a>
 ## ✨ Key Features
 
-- 🖱️ **Hardware-Level Trackpad Emulation:**
-  - **Smooth Cursor Movement:** Sub-pixel precision synthetic event delivery through macOS CoreGraphics.
-  - **Natural Multi-Touch Gestures:** 1-finger tap (left click), 1-finger long press or 2-finger tap (right click) and smooth 2-finger scrolling (vertical & horizontal).
-  - **Text Selection & Drag-and-Drop:** Native `kCGEventLeftMouseDragged` support via double-tap-and-drag or a dedicated **"Select Text"** button.
-  - **Dock & Hot Corner Triggering:** Easily reach the macOS Dock and Mission Control / Hot Corners with cursor speed and edge detection.
-- 📺 **Dynamic Live Screen Mirroring:**
-  - Ultra-fast JPEG frame streaming powered by the native ScreenCapture API (`mss`).
-  - **4 Dynamic Resolution Levels:** Switch instantly between **800p** (Fast / Low Data), **1200p** (Balanced), **1600p** (Sharp Text / Coding) and **2200p** (Ultra HD Crystal Clarity).
-  - Responsive to iPhone and iPad large screens, with a full-screen layout, a floating touchpad drawer and an auto-rotating landscape interface.
-  - Toggle an interactive cursor indicator on the preview screen.
-- 🎵 **Dedicated Media & System Control Bar:**
-  - Play/Pause, Next Track, Previous Track.
-  - 10-second forward and backward seek for video and music players.
-  - Native system volume buttons (Volume Up, Volume Down, Mute).
-- ⌨️ **Expandable Virtual Keyboard:**
-  - Full keyboard with quick helper buttons: `␣ Space`, `⌫ Delete`, `⏎ Enter` and `Esc`.
-  - Single-stroke text delivery with no key repeat or sticking.
-- 🌐 **Zero-Configuration Networking & Remote Access:**
-  - **Local Network (LAN):** Automatic Mac discovery via Bonjour / mDNS (`_macremote._tcp.local.`) on iOS (`NWBrowser`) and Android (`NsdManager`).
-  - **Internet Access (WAN):** Built-in independent reverse tunnel and QR code generation. Control your Mac over cellular data or an external Wi-Fi network without opening any router ports.
-  - **Dynamic 4-Digit PIN Security:** Fast and secure handshake verification.
-- 🍏 **Apple Developer ID Signed & Notarized:**
-  - The macOS app is distributed as a `.dmg` installer signed with an official Apple Developer ID and passed through Apple's security scan.
+- 🖥️ **Cross-Platform Desktop Host (Windows 11 & macOS):**
+  - **Windows 11:** Pure Win32 `SendInput` backend with `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` multi-monitor support, UTF-16LE `KEYEVENTF_UNICODE` typing (Turkish characters & emojis), UAC awareness, and Microsoft Store MSIX + portable ZIP distribution.
+  - **macOS:** Native CoreGraphics (`Quartz`) hardware-level cursor, scroll, drag, and media event injection, distributed as a Developer ID signed & Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.0.dmg`) with clean mDNS shutdown cleanup.
+- 🖱️ **Hardware-Level Trackpad & Toggleable 16:9 Live Preview:**
+  - 1-finger move (sub-pixel precision), 1-finger tap (left click), 1-finger long press / 2-finger tap (right click), smooth 2-finger vertical & horizontal scrolling, and **"Select Text"** drag mode.
+  - Built-in toggleable 16:9 live screen preview directly above the trackpad using bandwidth-aware `set_stream` control.
+- 📺 **Dynamic Live Screen Mirroring (800p – 2200p):**
+  - Thread-safe native screen capture (`mss`) with 4 instant quality tiers: **800p** (Fast), **1200p** (Balanced), **1600p** (Sharp Text), and **2200p** (Ultra HD).
+  - Fullscreen landscape view with a movable touchpad drawer and toggleable remote cursor indicator.
+- 🎵 **Media Controls & Bottom-Bar Keyboard Toggle:**
+  - Play/Pause, Next/Previous Track, 10s forward/backward seek, native system Volume Up/Down/Mute, and Sleep Display shortcut.
+  - Expandable Quick Keyboard (`Esc`, `Space`, `Delete`, `Enter`, text send) with a synchronized bottom-bar toggle that opens and dismisses the software keyboard smoothly.
+- 🔒 **Security-First v2.0 Architecture:**
+  - **Mandatory TLS (`wss://`):** All LAN and WAN connections require encrypted WebSockets (`wss://`). Plaintext connections are rejected.
+  - **Certificate Pinning & TOFU:** Automatic ECDSA P-256 SHA-256 fingerprint pinning via QR code / mDNS TXT (`proto=2`), plus Trust-On-First-Use (TOFU) modal verification for manual IP entry.
+  - **6-Digit PIN & Brute-Force Lockout:** Cryptographically random 6-digit PIN verified in constant time, with progressive lockouts (30s / 120s / 900s) after 5 failed attempts.
+- 🌐 **Free LAN (with Instant Refresh) + One-Tap Pro WAN Relay:**
+  - **LAN Mode (100% Free):** Zero-config Bonjour/mDNS (`_macremote._tcp.local.`) discovery with a manual **Refresh** button, automatic ghost-device cleanup (`onServiceLost` / browser removal), no account required, and zero ads on control surfaces.
+  - **Pro WAN Mode:** Encrypted `wss://` relay behind Caddy Let's Encrypt TLS, paired via a 6-character **Device Link** code (`desktop_refresh_token` stored in Windows Credential Manager / macOS Keychain) and one-tap **Linked Computers** connection.
+- 🎨 **Unified Dark-First Design System, In-App Setup Guide & Store Update Alerts:**
+  - Consistent Dark Mode & English defaults across Desktop (PyQt6), iOS/iPadOS (SwiftUI adaptive layout), and Android (Jetpack Compose) with persistent Theme (`Dark` / `Light` / `System`) and Language (`English` / `Türkçe`) settings.
+  - Built-in Windows & macOS Help & Setup Guide and direct App Store / Google Play Store update prompts.
 
 ---
 
-<a id="how-it-works"></a>
 ## 🏗️ Architecture & How It Works
 
+```text
+┌───────────────────────────────────────────────┐
+│                 Mobile Client                 │
+│  • iOS / iPadOS (SwiftUI / Network.framework) │
+│  • Android (Jetpack Compose / OkHttp)         │
+└───────────────────────┬───────────────────────┘
+                        │
+                        ├── 1. Bonjour / mDNS Auto-Discovery (LAN: _macremote._tcp.local., proto=2)
+                        ├── 2. Mandatory wss:// (SHA-256 Pinning / TOFU) + 6-Digit PIN & Lockout
+                        ├── 3. JSON Input Commands + set_stream  ───► ┌───────────────────────────────┐
+                        │                                             │        Desktop Server         │
+                        │                                             │   (Windows 11 & macOS / PyQt6)│
+                        │                                             ├───────────────────────────────┤
+                        │                                             │ • Zeroconf / dns-sd Broadcaster
+                        │                                             │ • Asyncio TLS WSS Server      │
+                        │                                             │ • Win32 SendInput / Quartz    │
+                        └── 4. Real-Time JPEG Stream (or Pro WSS) ◄── │ • Thread-Safe 'mss' Capturer  │
+                                                                      └───────────────────────────────┘
 ```
-┌─────────────────────────────────┐
-│          Mobile Client          │
-│  • iOS (SwiftUI / Network.fw)   │
-│  • Android (Compose / OkHttp)   │
-└────────────────┬────────────────┘
-                 │
-                 ├── 1. Bonjour Auto-Discovery (LAN: _macremote._tcp.local.)
-                 ├── 2. 4-Digit PIN Handshake Verification
-                 ├── 3. JSON Control Commands (Touch, Gestures, Keys) ───────────► ┌───────────────────────────┐
-                 │                                                                │        macOS Server       │
-                 │                                                                │   (Python 3.9+ / PyQt6)   │
-                 │                                                                ├───────────────────────────┤
-                 │                                                                │ • Zeroconf Broadcaster    │
-                 │                                                                │ • Asyncio WebSocket Server│
-                 │                                                                │ • CoreGraphics (Quartz)   │
-                 └── 4. Real-Time JPEG Screen Stream ◄─────────────────────────── │ • Native 'mss' Capturer   │
-                                                                                  └───────────────────────────┘
-```
-
-1. **Discovery & Pairing:**
-  - When the macOS server starts, it announces itself on the local network via Zeroconf / Bonjour (`_macremote._tcp.local.`).
-  - iOS (`NWBrowser`) and Android (`NsdManager`) automatically list the Mac server.
-  - The client completes a handshake using the 4-digit PIN shown on the Mac screen.
-2. **Input Delivery:**
-  - Gesture and touch events are sent as lightweight JSON WebSocket packets.
-  - The server converts these packets into macOS CoreGraphics Quartz events, providing hardware-level input.
-3. **Screen Mirroring:**
-  - Screen frames are captured at the selected resolution, compressed into JPEG buffers and sent over WebSocket to the mobile device to be drawn directly on the GPU.
 
 ---
 
-<a id="installation"></a>
 ## 📥 Installation
 
-### 🍏 macOS (Server)
-1. Go to the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page and download `MacRemote-v1.5.0.dmg`.
-2. Open the DMG file and drag **Mac Remote.app** into your `/Applications` folder.
-3. **Accessibility & Screen Recording Permissions:**
-  - Go to **System Settings** > **Privacy & Security** > **Accessibility** and allow Mac Remote.
-  - Under **Screen Recording**, allow Mac Remote to stream your screen.
-4. Open the **Mac Remote** app, click **Start Server** and note the 4-digit PIN on the screen.
+### 🪟 Windows 11 (Server)
+1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download `DesktopRemote-Windows-v2.0.0.zip` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
+2. Launch **Desktop Remote** (when prompted by Windows Firewall, allow **Private** networks for TCP port `8765`).
+3. Click **Start Server** and pair using the QR code or 6-digit PIN.
 
-### 📱 iOS (iPhone & iPad Client)
-1. Install the Mac Remote app from the [App Store](https://apps.apple.com/app/desktop-remote/id6812348430).
-2. Make sure your device is on the same Wi-Fi network as your Mac (or enter the WAN remote address shown by your Mac / scan the QR code on screen).
-3. Select your automatically discovered Mac (or connect manually / via QR), enter the 4-digit PIN and connect.
+### 🍏 macOS (Server)
+1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page and drag **Desktop Remote.app** into `/Applications`.
+2. Grant **Accessibility** and **Screen Recording** permissions under **System Settings > Privacy & Security**.
+3. Open **Desktop Remote**, click **Start Server**, and scan the QR code or enter the 6-digit PIN from your mobile device.
+
+### 📱 iOS & iPadOS (Client)
+1. Install **Desktop Remote** from the [App Store](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr).
+2. Connect to the same Wi-Fi network as your computer (or link via Pro WAN Device Link), select your host, verify the TLS fingerprint if prompted, and enter the 6-digit PIN.
 
 ### 🤖 Android (Client)
-1. Install the Mac Remote app from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
-2. Open the **Mac Remote** app, select your Mac (or scan the QR code), enter the PIN and connect.
+1. Install **Desktop Remote** from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
+2. Select your discovered Windows 11 or macOS host (or scan the QR code), enter the 6-digit PIN, and start controlling.
 
 ---
 
-<a id="security"></a>
 ## 🔒 Security
 
-Because Mac Remote provides system-level remote access:
-- Every session is protected by dynamic 4-digit PIN verification.
-- Local Wi-Fi traffic never leaves your local network.
-- Internet connections use an isolated reverse TCP tunnel running on an Oracle Cloud Always Free VPS.
-- The macOS server is signed with an official Apple Developer ID and approved by Apple Notary.
-- See our [Security Policy (SECURITY.md)](SECURITY.md) for responsible disclosure guidelines.
+- Mandatory `wss://` (TLS 1.2+) with ECDSA P-256 SHA-256 certificate pinning and TOFU verification.
+- Dynamic 6-digit CSPRNG PIN with constant-time comparison and 5-attempt exponential brute-force lockout.
+- Local Wi-Fi traffic never leaves your private network; optional Pro WAN Relay routes encrypted frames transiently in memory without storing screen or input logs.
+- In-app Account Deletion (`Settings → Delete Account`) and Google UMP / Apple ATT consent controls.
+- See our [Security Policy (SECURITY.md)](SECURITY.md) and [Privacy Policy](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html) for full details.
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] Multi-touch gestures (Click, Right Click, 2-Finger Scroll, Drag Selection)
-- [x] Dynamic screen quality tiers (800p - 2200p)
-- [x] Remote access over WAN with an independent reverse tunnel and QR code
-- [x] Native iOS (iPhone & iPad) SwiftUI client
-- [x] Apple Developer ID signed & Notarized macOS DMG installer
-- [ ] Direct WebRTC P2P connection mode
-- [ ] Bluetooth LE fallback connection for offline environments
-- [ ] Multi-monitor selector on macOS
-- [ ] Biometric (Face ID / Fingerprint) quick unlock on mobile
-- [ ] Audio streaming from Mac to mobile devices
+See [ROADMAP.md](ROADMAP.md) for post-v2.0.0 milestones (WebRTC P2P direct WAN, Bluetooth LE offline fallback, multi-monitor selector, biometric quick unlock, and desktop audio streaming).
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
-  <sub>Built with ❤️ for a seamless experience across Mac, iOS and Android.</sub>
+  <sub>Desktop Remote v2.0.0 • Developed by <b>Ibrahim Temur</b> for Windows 11, macOS, iOS, iPadOS, and Android.</sub>
 </div>

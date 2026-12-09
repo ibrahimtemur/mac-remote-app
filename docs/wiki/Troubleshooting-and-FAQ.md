@@ -5,48 +5,48 @@
   <a href="Troubleshooting-and-FAQ-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-
-Here you will find solutions to the most common questions and issues encountered when using Mac Remote.
+Solutions to the most common questions and connection issues when using **Desktop Remote v2.0** on Windows 11, macOS, iOS, and Android.
 
 ---
 
 ## ❓ Frequently Asked Questions
 
-### Q1: My Android device cannot find my Mac automatically.
+### Q1: My phone cannot discover my computer automatically.
 **Checklist:**
-1. **Wi-Fi Check:** Verify that both your Mac and mobile phone are on the **exact same Wi-Fi network**.
-2. **Guest Network / AP Isolation:** Some public or hotel Wi-Fi networks have *Client Isolation (AP Isolation)* enabled, preventing devices from communicating directly. If so, use the **WAN Tunnel** mode instead.
-3. **macOS Firewall:**
-   - Go to **System Settings > Network > Firewall**.
-   - Ensure incoming connections to `Mac Remote.app` are allowed.
-4. **Manual Connection:** You can always connect directly using your Mac's local IP address:
-   - On Mac, check your IP in `System Settings > Network > Wi-Fi > Details` (e.g. `192.168.1.50`).
-   - In the mobile app, enter: `ws://192.168.1.50:8765`.
+1. **Same Wi-Fi Check:** Verify that both your computer and mobile device are on the **exact same Wi-Fi network** (not a Guest network with AP/Client Isolation).
+2. **Windows Defender Firewall:** Ensure the Private-profile inbound rule for **Desktop Remote (TCP 8765)** is enabled (automatically added by `DesktopRemote-Setup-2.0.0.exe`).
+3. **macOS Firewall & Local Network:** Allow incoming connections for `Desktop Remote.app` under **System Settings > Network > Firewall**, and ensure Local Network access is enabled on iOS.
+4. **Manual `wss://` Connection (TOFU):** Enter `wss://<LAN-IP>:8765` in Manual Connection and verify the SHA-256 fingerprint shown in the **Trust-On-First-Use (TOFU)** prompt matches your desktop panel.
 
 ---
 
-### Q2: I am connected, but moving my finger doesn't move the Mac mouse.
-**Cause:** macOS Accessibility permissions are missing or revoked.
+### Q2: I connected to Windows 11, but clicks don't affect Task Manager or Admin windows.
+**Cause:** Windows User Interface Privilege Isolation (UIPI) prevents non-elevated apps from sending input to elevated Administrator windows.
+**Solution:** Close Desktop Remote and launch it via **Right-click → Run as Administrator** when you need to interact with elevated windows.
+
+---
+
+### Q3: I connected to macOS, but the cursor doesn't move or the screen is blank.
+**Cause:** macOS Accessibility or Screen Recording permissions are missing.
 **Solution:**
-1. Open **System Settings > Privacy & Security > Accessibility**.
-2. If `Mac Remote` is listed, turn the toggle **OFF and then ON again**.
-3. If it is not listed, click the `+` button and add `/Applications/Mac Remote.app`.
-4. Restart `Mac Remote.app`. The green indicator `✓ Accessibility: Granted` must appear.
+1. Open **System Settings > Privacy & Security > Accessibility** and enable **Desktop Remote**.
+2. Open **System Settings > Privacy & Security > Screen Recording** and enable **Desktop Remote**.
+3. Restart **Desktop Remote.app**.
 
 ---
 
-### Q3: Why does WAN connection fail or show "WAN connection is currently unavailable"?
-**Possible Causes:**
-1. **Network Firewall:** Your local network might block outbound TCP connections on the tunnel port (7835).
-2. **Server Connectivity:** The VPS relay might be undergoing brief routine maintenance.
-3. **Local Server Stopped:** Ensure you have clicked **Start Server** on the Mac and verified that the remote address with port appears on screen.
+### Q4: I see a "Too many failed PIN attempts" lockout timer.
+**Cause:** For security, Desktop Remote enforces progressive lockouts after 5 incorrect 6-digit PIN entries (`30s`, `120s`, `900s`).
+**Solution:** Wait for the live countdown to finish (or click **Restart Server** on the desktop host to generate a fresh 6-digit PIN).
 
 ---
 
-### Q4: Is my data safe? Does Mac Remote record my keys?
-**Answer: Absolutely safe.**
-- Local connections (`ws://192.168.x.x:8765`) are strictly direct over your private home/office Wi-Fi.
-- No analytics, trackers, telemetry, or server-side logging of keystrokes exist.
-- WAN connections use an isolated, authenticated reverse TCP tunnel without storing any payload.
-- The full source code is public and open-source under the MIT license.
+### Q5: How do I upgrade from v1.x to v2.0?
+v2.0 enforces `wss://` TLS encryption and 6-digit PINs (`proto=2`). If your mobile app shows an "Upgrade Desktop Server" warning, download **Desktop Remote v2.0.0** from [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) on your computer.
 
+---
+
+### Q6: Is my data safe? Does Desktop Remote store screen frames or keystrokes?
+- All LAN and WAN connections use mandatory TLS (`wss://`) with SHA-256 certificate pinning or Let's Encrypt HTTPS/WSS.
+- Screen pixels and input events stay strictly in transient memory and are **never recorded or logged**.
+- See the [Privacy Policy](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html) and [Security Policy](https://github.com/ibrahimtemur/mac-remote-app/blob/main/SECURITY.md) for details.

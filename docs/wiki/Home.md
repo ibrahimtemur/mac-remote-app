@@ -1,25 +1,22 @@
-# 🍏 Welcome to the Mac Remote Wiki
+# 🖥️ Welcome to the Desktop Remote Wiki
 
 <p align="center">
   <a href="Home"><b>🇬🇧 English</b></a> •
   <a href="Home-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-**Mac Remote** is a zero-configuration, ultra-low latency remote control suite that turns your **iPhone, iPad, or Android device** into a powerful wireless trackpad, keyboard, and presentation controller for macOS.
-
-Whether you are presenting slides across a conference room, relaxing on your couch watching movies, or working remotely, Mac Remote provides instant control with hardware-level precision and native macOS integration.
+**Desktop Remote** is an encrypted, ultra-low latency remote control suite that turns your **iPhone, iPad, or Android device** into a hardware-level wireless trackpad, keyboard, media remote, and live screen mirror for **Windows 11 and macOS**.
 
 ---
 
 ## 🚀 Key Highlights
 
-- **⚡ Instant Discovery (Zero Setup):** Automatic Mac server detection on local Wi-Fi via mDNS / Bonjour protocols on both iOS (`NWBrowser`) and Android (`NsdManager`).
-- **🖐️ Natural Multi-Touch Gestures:** Precise cursor gliding, two-finger scrolling, right-click, double-click drag, and text selection.
-- **🖥️ Real-time Screen Streaming:** Live desktop screen preview with variable adaptive quality (Fast 800p up to Ultra 2200p).
-- **⌨️ Integrated Keyboard & Shortcuts:** Full mobile keyboard input, space, backspace, enter, and special function keys.
-- **🌐 Global Internet Access:** Optional built-in reverse tunnel via Bore (`ws://`) with real-time QR code generation for connecting outside your local network without port forwarding.
-- **🔒 Privacy First & Apple Notarized:** All local communications stay within your LAN. The macOS server is signed with an official Apple Developer ID and notarized by Apple.
-- **🌐 Bilingual UI:** Full native support for both **English** and **Turkish (Türkçe)** with persistent language preferences.
+- **🖥️ Cross-Platform Host (Windows 11 & macOS):** Native Win32 `SendInput` (HiDPI & Unicode) on Windows 11 and CoreGraphics (`Quartz`) on macOS.
+- **⚡ Instant Discovery (Zero Setup):** Automatic desktop discovery on local Wi-Fi via mDNS / Bonjour (`_macremote._tcp.local.`, `proto=2`) on iOS (`NWBrowser`) and Android (`NsdManager`).
+- **🔒 Mandatory TLS (`wss://`) & 6-Digit PIN:** SHA-256 certificate pinning / TOFU verification plus a 6-digit PIN with 5-attempt progressive brute-force lockout.
+- **🖥️ Live Screen Mirroring (800p – 2200p):** Adaptive quality tiers (**800p**, **1200p**, **1600p**, **2200p**) with fullscreen landscape mode and a movable touchpad drawer.
+- **🌐 Free LAN + Pro WAN WSS Relay:** 100% free local Wi-Fi control (zero account required, zero ads on trackpad) plus optional Pro WAN access via encrypted Caddy Let's Encrypt `wss://` Relay and 6-character Device Link.
+- **🌐 Bilingual Dark & Light UI:** Full English and Turkish (Türkçe) support across Desktop, iOS, and Android.
 
 ---
 
@@ -27,15 +24,16 @@ Whether you are presenting slides across a conference room, relaxing on your cou
 
 | Section | Description |
 | :--- | :--- |
-| [📦 **Installation & Setup**](Installation-and-Setup) | Step-by-step installation for macOS (DMG), iOS (App Store/TestFlight), and Android, plus permissions. |
-| [🌐 **Remote Access & WAN Tunnel**](Remote-Access-and-WAN) | How to use external internet connectivity, reverse tunnels, and QR code pairing. |
-| [🖐️ **Gestures & Controls**](Gestures-and-Controls) | Master touch gestures, keyboard actions, and presentation shortcuts. |
-| [🔧 **Troubleshooting & FAQ**](Troubleshooting-and-FAQ) | Solutions for common connection issues, firewall blocks, and permissions. |
-| [🏗️ **Architecture & Protocols**](Architecture-and-Development) | Deep dive into WebSocket JSON protocols, multi-platform architecture, and specifications. |
+| [📦 **Installation & Setup**](Installation-and-Setup) | Step-by-step setup for Windows 11, macOS, iOS, and Android, plus permissions and QR/PIN pairing. |
+| [🌐 **Remote Access & WAN Relay**](Remote-Access-and-WAN) | Pro WAN encrypted WSS Relay and 6-character Device Link setup. |
+| [🖐️ **Gestures & Controls**](Gestures-and-Controls) | Multi-touch gestures, keyboard shortcuts, media bar, and live screen quality tiers. |
+| [🔧 **Troubleshooting & FAQ**](Troubleshooting-and-FAQ) | Firewall rules, TOFU verification, UAC elevation hints, PIN lockout, and permissions. |
+| [🏗️ **Architecture & Protocols**](Architecture-and-Development) | v2.0 `wss://` protocol overview, mDNS TXT metadata, and security boundaries. |
 
 ---
 
 ## 📱 Supported Platforms
-- **macOS Host:** macOS Monterey (12.0) or later (Apple Silicon M1/M2/M3/M4 & Intel), distributed as an Apple Developer ID signed & notarized DMG.
-- **iOS Client:** iOS 16.0 or later (native SwiftUI for iPhone & iPad).
-- **Android Client:** Android 8.0 (API 26) through Android 16 (API 36+), including tablets & foldable devices.
+- **Windows 11 Host:** Windows 10/11 (x64) via `DesktopRemote-Setup-2.0.0.exe` or portable `.zip`.
+- **macOS Host:** macOS Monterey (12.0)+ (Apple Silicon & Intel) via `DesktopRemote-v2.0.0.dmg` or App Store `.pkg`.
+- **iOS Client:** iOS / iPadOS 16.0+ (SwiftUI).
+- **Android Client:** Android 8.0 (API 26) through Android 16 (API 36+).

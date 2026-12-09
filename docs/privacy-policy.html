@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Mac Remote</title>
+    <title>Privacy Policy - Desktop Remote</title>
     <style>
         :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --text-color: #c9d1d9;
-            --text-muted: #8b949e;
+            --bg-color: #0b0b0f;
+            --card-bg: #15151b;
+            --text-color: #d6d9e0;
+            --text-muted: #9aa0ab;
             --heading-color: #58a6ff;
-            --border-color: #30363d;
-            --accent: #238636;
-            --code-bg: #1f242c;
+            --border-color: #272733;
+            --accent: #0a84ff;
+            --code-bg: #1c1c26;
         }
         * {
             box-sizing: border-box;
@@ -27,13 +27,13 @@
             padding: 24px 16px;
         }
         .container {
-            max-width: 820px;
+            max-width: 860px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 36px 32px;
-            border-radius: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
         .header {
             display: flex;
@@ -63,9 +63,9 @@
         }
         .badge {
             display: inline-block;
-            background: rgba(35, 134, 54, 0.2);
-            color: #3fb950;
-            border: 1px solid rgba(56, 139, 253, 0.2);
+            background: rgba(10, 132, 255, 0.16);
+            color: #6cb6ff;
+            border: 1px solid rgba(10, 132, 255, 0.35);
             padding: 3px 10px;
             border-radius: 12px;
             font-size: 12px;
@@ -76,8 +76,8 @@
             gap: 8px;
         }
         .lang-btn {
-            background: #21262d;
-            color: #c9d1d9;
+            background: #1f1f29;
+            color: #d6d9e0;
             border: 1px solid var(--border-color);
             padding: 8px 16px;
             border-radius: 8px;
@@ -91,9 +91,9 @@
             color: #58a6ff;
         }
         .lang-btn.active {
-            background: #1f6feb;
+            background: #0a84ff;
             color: #ffffff;
-            border-color: #388bfd;
+            border-color: #3898ff;
         }
         .lang-section {
             display: none;
@@ -106,7 +106,7 @@
             font-size: 19px;
             margin-top: 28px;
             margin-bottom: 12px;
-            border-left: 3px solid #58a6ff;
+            border-left: 3px solid var(--accent);
             padding-left: 10px;
         }
         p {
@@ -128,12 +128,11 @@
             font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
         }
         .callout {
-            background: rgba(56, 139, 253, 0.08);
-            border: 1px solid rgba(56, 139, 253, 0.25);
+            background: rgba(10, 132, 255, 0.08);
+            border: 1px solid rgba(10, 132, 255, 0.3);
             border-radius: 8px;
-            padding: 14px 16px;
+            padding: 14px 18px;
             margin: 18px 0;
-            font-size: 14px;
         }
         a {
             color: #58a6ff;
@@ -147,8 +146,16 @@
             padding-top: 20px;
             border-top: 1px solid var(--border-color);
             text-align: center;
-            font-size: 13px;
             color: var(--text-muted);
+            font-size: 13px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 18px;
+            }
+            .title-area h1 {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
@@ -157,13 +164,13 @@
 <div class="container">
     <div class="header">
         <div class="title-area">
-            <h1 id="main-title">Mac Remote Privacy Policy</h1>
-            <p class="effective-date" id="date-label">Effective Date: September 18, 2026</p>
+            <h1 id="main-title">Desktop Remote Privacy Policy</h1>
+            <p class="effective-date" id="date-label">Effective Date: December 9, 2026 &bull; Version 2.0.0</p>
             <div class="badges">
-                <span class="badge">Local-First</span>
-                <span class="badge">Zero Analytics</span>
-                <span class="badge">No Third-Party Ads</span>
-                <span class="badge">Encrypted Tunneling</span>
+                <span class="badge">Mandatory WSS (TLS)</span>
+                <span class="badge">6-Digit PIN &amp; Lockout</span>
+                <span class="badge">Google UMP &amp; AdMob</span>
+                <span class="badge">In-App Account Deletion</span>
             </div>
         </div>
         <div class="lang-switch">
@@ -172,106 +179,130 @@
         </div>
     </div>
 
-    <!-- English Version -->
+    <!-- ENGLISH SECTION -->
     <div id="lang-en" class="lang-section active">
-        <p>This Privacy Policy explains how <strong>Mac Remote</strong> ("the Application", developed by Ibrahim Temur) handles information across all supported platforms, including the <strong>iOS / iPadOS client</strong>, <strong>Android client</strong>, and the <strong>macOS companion server</strong> software.</p>
+        <p>This Privacy Policy explains how <strong>Desktop Remote</strong>, developed and published by <strong>Ibrahim Temur</strong>, handles information across the Desktop Remote mobile apps (Android and iOS/iPadOS) and the Desktop Remote companion server (Windows 11 and macOS).</p>
 
-        <p>Our guiding principle is simple: <strong>Your data is yours. We do not collect, store, sell, or monetize your personal information.</strong></p>
+        <div class="callout">
+            <strong>Core Principle:</strong> Local Wi-Fi (LAN) control is 100% free, requires no user account, and keeps all screen frames, cursor movements, and keystrokes strictly inside your local network. Even when using the optional Pro WAN Relay, your screen images and input events are forwarded transiently in memory and are <strong>never recorded, logged, or stored</strong>.
+        </div>
 
-        <h2>1. Information We Do NOT Collect</h2>
-        <p>Mac Remote is built with a privacy-by-design architecture. We explicitly do not collect:</p>
+        <h2>1. Local Network (LAN) Communication &amp; Encryption</h2>
         <ul>
-            <li><strong>No User Accounts or Identity:</strong> You do not need to register, provide an email address, name, or phone number to use any feature.</li>
-            <li><strong>No Tracking or Analytics:</strong> We do not integrate tracking SDKs (such as Firebase Analytics, Google Analytics, Mixpanel, AppsFlyer, etc.). We have zero knowledge of how or when you use the app.</li>
-            <li><strong>No Advertising:</strong> The app contains no third-party ad networks, advertising identifiers (IDFA / GAID), or commercial tracking scripts.</li>
-            <li><strong>No Cloud Data Storage:</strong> No personal logs, keystrokes, clipboard contents, or screen frames are stored on our servers.</li>
+            <li><strong>Mandatory Encrypted Transport (<code>wss://</code>):</strong> All v2.0 connections between mobile clients and the Desktop Remote server require TLS-encrypted WebSockets (<code>wss://</code>). Plain unencrypted connections are rejected.</li>
+            <li><strong>Certificate Pinning &amp; TOFU:</strong> LAN connections verify the desktop server's ECDSA P-256 TLS SHA-256 certificate fingerprint from the QR payload, mDNS TXT metadata, or explicit Trust-On-First-Use (TOFU) user confirmation.</li>
+            <li><strong>6-Digit PIN &amp; Brute-Force Protection:</strong> Every pairing requires a cryptographically random 6-digit PIN verified with constant-time comparison. After 5 failed attempts, progressive lockouts (30s, 120s, and 900s) protect your computer.</li>
+            <li><strong>Ephemeral Screen &amp; Input Processing:</strong> Screen frames and touch/keyboard events exist only in volatile memory (RAM) for real-time interaction and are never saved to disk or uploaded to analytics servers.</li>
         </ul>
 
-        <h2>2. Data Handled in Real-Time During Operation</h2>
-        <p>To provide real-time mouse, keyboard, and screen control, the Application processes the following transient data exclusively between your mobile device and your Mac:</p>
+        <h2>2. Pro WAN Relay (Optional Remote Access)</h2>
         <ul>
-            <li><strong>Screen Mirroring Streams:</strong> Live desktop screen frames are captured by the macOS server and streamed directly to your mobile device's transient memory (RAM) for display. Frames are rendered in real time and are <em>never recorded, uploaded, or saved</em> to disk or remote servers.</li>
-            <li><strong>Input Actions:</strong> Trackpad finger movements, taps, clicks, scroll vectors, keyboard keystrokes, and media/volume triggers are transmitted directly to your Mac and injected into the local macOS accessibility/HID subsystem.</li>
-            <li><strong>Cryptographic Authentication:</strong> Pairing is authenticated using a dynamically generated 6-digit security PIN and HMAC challenge-response verification to ensure only authorized devices can issue commands to your Mac.</li>
+            <li><strong>Transient Routing Only:</strong> When a Pro subscriber connects over the Internet (WAN) via the Desktop Remote WSS Relay (protected by Let's Encrypt HTTPS/WSS TLS), the relay forwards encrypted session frames between your paired mobile device and desktop server in memory.</li>
+            <li><strong>No Content Logging:</strong> The relay server never logs, inspects, or stores screen pixels, keystrokes, clipboard text, or mouse movements.</li>
+            <li><strong>Device Linking Tokens:</strong> Linking a desktop host generates a revocable refresh token stored locally inside your operating system's secure credential vault (Windows Credential Manager or macOS Keychain via OS Keyring) and associates only your Firebase user ID, random device ID, and active session metadata.</li>
         </ul>
 
-        <h2>3. Device Permissions & Purpose</h2>
-        <p>The Application requests only the minimal permissions required to deliver its remote control features:</p>
+        <h2>3. Authentication, Subscriptions &amp; Account Deletion</h2>
         <ul>
-            <li><strong>Camera (iOS <code>NSCameraUsageDescription</code> & Android <code>android.permission.CAMERA</code>):</strong> Used strictly to scan the dynamic connection QR code displayed on your Mac screen. The camera stream is analyzed on-device in real time by the OS barcode reader; no photos or video recordings are ever captured, saved, or uploaded.</li>
-            <li><strong>Local Network (iOS <code>NSLocalNetworkUsageDescription</code> & Android Network State):</strong> Required to discover your Mac automatically on the local Wi-Fi network using Bonjour (mDNS) and establish a direct, low-latency WebSocket connection.</li>
-            <li><strong>Internet Access:</strong> Used to establish local WebSocket connections and optional encrypted reverse WAN tunnel connections when accessing your Mac remotely outside your local network.</li>
+            <li><strong>Optional Sign-In (Firebase Authentication):</strong> Account sign-in is only needed if you subscribe to Desktop Remote Pro and link a desktop computer for WAN access. Supported sign-in methods are <strong>Google Sign-In</strong> (Android/iOS) and <strong>Sign in with Apple</strong> (iOS). Firebase Authentication processes your basic account identifier (UID and email address/Apple private relay email) strictly to authenticate your Pro session and linked desktop hosts.</li>
+            <li><strong>Subscriptions (RevenueCat, Google Play Billing &amp; Apple StoreKit 2):</strong> Subscription purchases and entitlement checks (<code>pro</code>) are processed securely by Google Play or the Apple App Store and validated through RevenueCat using your anonymous or signed-in app user ID. We never receive or store your credit card or payment details.</li>
+            <li><strong>In-App Account Deletion:</strong> You can permanently delete your account at any time directly inside the app via <strong>Settings &rarr; Delete Account</strong>. This immediately revokes all linked desktop relay tokens (<code>DELETE /v1/account/devices</code>) and deletes your Firebase Authentication account. You may also request deletion by emailing <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a>.</li>
+        </ul>
+
+        <h2>4. Advertising &amp; Privacy Consent (Google AdMob, UMP &amp; Apple ATT)</h2>
+        <ul>
+            <li><strong>Free Tier Advertising (Android &amp; iOS):</strong> To keep LAN remote control free, the Android and iOS apps display a Google AdMob adaptive banner strictly at the bottom of the Connection/Discovery screen and a frequency-capped post-session interstitial ad (only after sessions lasting at least 120 seconds, with a 10-minute cooldown). <strong>Zero ads are ever shown on the Trackpad, Live Screen, Media/Keyboard, Settings, or Paywall surfaces.</strong> Pro subscribers experience zero ads.</li>
+            <li><strong>Google UMP Consent Flow:</strong> Before initializing ads on Android and iOS, the app presents the Google User Messaging Platform (UMP) consent form where required (EEA, UK, and applicable US states). You can review or withdraw your advertising consent choices at any time via <strong>Settings &rarr; Privacy Preferences</strong>.</li>
+            <li><strong>Apple App Tracking Transparency (ATT &mdash; iOS):</strong> On iOS 14.5+ free-tier sessions, after UMP consent is evaluated, the app may display Apple's standard ATT prompt (<code>NSUserTrackingUsageDescription</code>) requesting permission to use the device Advertising Identifier (IDFA) to deliver more relevant ads. Declining ATT does not limit any core app functionality; you will simply receive non-personalized/contextual ads.</li>
+            <li><strong>SDK Data Collection:</strong> When ads are active on the free tier, Google AdMob may collect device identifiers (Android Advertising ID or iOS IDFA only if ATT is granted), coarse IP-based location, ad interaction events, and crash/performance diagnostics in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+        </ul>
+
+        <h2>5. Device Permissions</h2>
+        <ul>
+            <li><strong>Camera (Android Camera / iOS <code>NSCameraUsageDescription</code>):</strong> Used exclusively to scan connection or Device Link QR codes on-device. No photos or videos are captured, saved, or transmitted.</li>
+            <li><strong>Local Network / mDNS (iOS <code>NSLocalNetworkUsageDescription</code> / Android Wi-Fi &amp; Multicast):</strong> Required to automatically discover your Windows or macOS computer on local Wi-Fi via <code>_macremote._tcp.local.</code>.</li>
+            <li><strong>App Tracking Transparency (iOS <code>NSUserTrackingUsageDescription</code> &mdash; Free Tier Only):</strong> Optional permission requested on iOS only for free-tier advertising relevance; never requested when Desktop Remote Pro is active.</li>
+            <li><strong>Internet &amp; Network State:</strong> Used for local sockets, optional Pro WAN Relay connections, subscription verification, and consent/ad delivery on the free tier.</li>
         </ul>
 
         <div class="callout">
-            <strong>What we never request:</strong> The mobile app never requests access to your Photos library, Contacts, Microphone, Location/GPS, or external device storage.
+            <strong>Permissions Never Requested:</strong> Desktop Remote never requests access to your Contacts, Microphone, GPS/Precise Location, Call Logs, SMS, or Photo Library.
         </div>
 
-        <h2>4. Network Security & WAN Tunneling</h2>
-        <p>By default, Mac Remote operates strictly within your local Wi-Fi network (LAN), where data packets never leave your physical router. When you choose to use the optional WAN remote access feature, traffic passes through an authenticated, encrypted end-to-end tunnel. Relay infrastructure only handles packet forwarding; it does not decrypt, inspect, or retain your data.</p>
+        <h2>6. Children's Privacy</h2>
+        <p>Desktop Remote is a productivity utility not directed at children under 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
 
-        <h2>5. Children's Privacy</h2>
-        <p>Mac Remote does not collect any personal data from anyone, including children under the age of 13. The application is completely safe for all audiences and complies with COPPA and global privacy regulations.</p>
-
-        <h2>6. Contact & Open Source Inquiries</h2>
-        <p>If you have any questions, feedback, or verification requests regarding this Privacy Policy, please contact us:</p>
+        <h2>7. Contact Information</h2>
         <ul>
-            <li><strong>Developer Email:</strong> <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a></li>
-            <li><strong>Project Showcase & Documentation:</strong> <a href="https://github.com/ibrahimtemur/mac-remote-app" target="_blank" rel="noopener noreferrer">github.com/ibrahimtemur/mac-remote-app</a></li>
+            <li><strong>Developer:</strong> Ibrahim Temur</li>
+            <li><strong>Email:</strong> <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a></li>
+            <li><strong>Project &amp; Documentation:</strong> <a href="https://github.com/ibrahimtemur/mac-remote-app" target="_blank" rel="noopener noreferrer">github.com/ibrahimtemur/mac-remote-app</a></li>
         </ul>
     </div>
 
-    <!-- Turkish Version -->
+    <!-- TURKISH SECTION -->
     <div id="lang-tr" class="lang-section">
-        <p>Bu Gizlilik Politikası, İbrahim Temur tarafından geliştirilen <strong>Mac Remote</strong> uygulamasının (<strong>iOS / iPadOS istemcisi</strong>, <strong>Android istemcisi</strong> ve <strong>macOS yardımcı sunucu yazılımı</strong> dahil olmak üzere) verileri nasıl işlediğini açıklar.</p>
+        <p>Bu Gizlilik Politikası, <strong>Ibrahim Temur</strong> tarafından geliştirilen ve yayınlanan <strong>Desktop Remote</strong> mobil uygulamaları (Android ve iOS/iPadOS) ile Desktop Remote masaüstü sunucu uygulamasının (Windows 11 ve macOS) verileri nasıl işlediğini açıklar.</p>
 
-        <p>Temel ilkemiz son derece nettir: <strong>Verileriniz yalnızca size aittir. Kişisel verilerinizi asla toplamıyor, depolamıyor, satmıyor ve ticarileştirmiyoruz.</strong></p>
+        <div class="callout">
+            <strong>Temel İlke:</strong> Yerel Wi-Fi (LAN) üzerinden kontrol %100 ücretsizdir, hesap gerektirmez; ekran kareleri, imleç hareketleri ve tuş vuruşları yalnızca yerel ağınızda kalır. İsteğe bağlı Pro WAN Relay kullanıldığında bile ekran görüntüleri ve girdi komutları bellekte anlık yönlendirilir; <strong>asla kaydedilmez, günlüklenmez ve depolanmaz</strong>.
+        </div>
 
-        <h2>1. Toplanmayan Veriler</h2>
-        <p>Mac Remote, "tasarımdan itibaren gizlilik" (privacy-by-design) ilkesiyle geliştirilmiştir. Aşağıdaki verilerin hiçbiri toplanmaz:</p>
+        <h2>1. Yerel Ağ (LAN) İletişimi ve Şifreleme</h2>
         <ul>
-            <li><strong>Kullanıcı Hesabı veya Kimlik Bilgisi Yok:</strong> Uygulamayı kullanmak için üye olmanız, e-posta, ad veya telefon numarası paylaşmanız gerekmez.</li>
-            <li><strong>Analitik ve Takip Yok:</strong> Hiçbir telemetri veya analitik aracı (Firebase Analytics, Google Analytics, Mixpanel vb.) kullanılmaz. Uygulamayı ne zaman veya nasıl kullandığınızı takip etmeyiz.</li>
-            <li><strong>Reklam Yok:</strong> Uygulamada üçüncü taraf reklam ağları, reklam kimlikleri (IDFA / GAID) veya pazarlama izleyicileri yer almaz.</li>
-            <li><strong>Bulut Veri Saklama Yok:</strong> Kişisel kayıtlar, tuş vuruşları, pano içeriği veya ekran kareleri sunucularda saklanmaz.</li>
+            <li><strong>Zorunlu Şifreli İletişim (<code>wss://</code>):</strong> v2.0 ile mobil istemciler ve Desktop Remote masaüstü sunucusu arasındaki tüm bağlantılar TLS şifreli WebSocket (<code>wss://</code>) üzerinden yapılır. Şifresiz düz bağlantılar reddedilir.</li>
+            <li><strong>Sertifika Sabitleme (Pinning) ve TOFU:</strong> LAN bağlantıları, masaüstü sunucusunun ECDSA P-256 TLS SHA-256 parmak izini QR kodundan, mDNS TXT bilgisinden veya manuel IP bağlantısında ilk kullanım onayı (TOFU) ile doğrular.</li>
+            <li><strong>6 Haneli PIN ve Kaba Kuvvet Koruması:</strong> Her eşleşme kriptografik rastgele üretilen 6 haneli PIN ile sabit zamanlı doğrulanır. 5 hatalı denemeden sonra artan süreli kilit (30 sn, 120 sn, 900 sn) devreye girer.</li>
+            <li><strong>Geçici Bellek İşleme:</strong> Ekran kareleri ve dokunma/klavye olayları yalnızca gerçek zamanlı kontrol için geçici bellekte (RAM) işlenir; diske kaydedilmez veya harici analiz sunucularına aktarılmaz.</li>
         </ul>
 
-        <h2>2. Kullanım Sırasında Anlık İşlenen Veriler</h2>
-        <p>Fare, klavye ve ekran kontrolünü gerçek zamanlı gerçekleştirebilmek amacıyla veriler yalnızca mobil cihazınız ile Mac'iniz arasında anlık olarak akar:</p>
+        <h2>2. Pro WAN Relay (İsteğe Bağlı Uzaktan Erişim)</h2>
         <ul>
-            <li><strong>Ekran Yansıtma Akışı:</strong> Mac ekranınız anlık olarak taranır ve görsel geri bildirim için doğrudan mobil cihazınızın geçici belleğine (RAM) aktarılır. Bu görüntüler kesinlikle <em>kaydedilmez, depolanmaz ve harici sunuculara aktarılmaz</em>.</li>
-            <li><strong>Girdi Komutları:</strong> Trackpad dokunmaları, tıklamalar, kaydırmalar, klavye tuşları ve medya kontrolleri doğrudan Mac'inize iletilerek işletim sistemi düzeyinde yürütülür.</li>
-            <li><strong>Kriptografik Doğrulama:</strong> Eşleşme, Mac tarafından dinamik üretilen 6 haneli güvenlik PIN'i ve HMAC doğrulaması ile korunur; yalnızca yetkilendirilmiş cihazların bağlanmasına izin verilir.</li>
+            <li><strong>Yalnızca Anlık Yönlendirme:</strong> Pro aboneler İnternet (WAN) üzerinden Desktop Remote WSS Relay sunucusunu (Let's Encrypt HTTPS/WSS TLS korumalı) kullandığında, relay sunucusu şifreli oturum paketlerini eşleşmiş mobil cihaz ve masaüstü arasında yalnızca bellekte aktarır.</li>
+            <li><strong>İçerik Kaydı Tutulmaz:</strong> Relay sunucusu ekran piksellerini, klavye tuşlarını, pano metinlerini veya fare hareketlerini kesinlikle kaydetmez ve saklamaz.</li>
+            <li><strong>Cihaz Bağlama (Device Link) Belirteçleri:</strong> Masaüstü bağlandığında üretilen iptal edilebilir yenileme belirteci (<code>desktop_refresh_token</code>) işletim sisteminin güvenli kasasında (Windows Credential Manager veya macOS Keychain — OS Keyring) saklanır; sunucu tarafında yalnızca Firebase kullanıcı kimliği, rastgele cihaz kimliği ve aktif oturum üstverisi tutulur.</li>
         </ul>
 
-        <h2>3. Cihaz İzinleri ve Kullanım Amaçları</h2>
-        <p>Uygulama yalnızca işlevini yerine getirebilmek için zorunlu olan asgari izinleri talep eder:</p>
+        <h2>3. Kimlik Doğrulama, Abonelikler ve Hesap Silme</h2>
         <ul>
-            <li><strong>Kamera İzni (iOS <code>NSCameraUsageDescription</code> ve Android Kamera İzni):</strong> Yalnızca Mac ekranınızda beliren dinamik bağlantı QR kodunu taramak amacıyla kullanılır. Kamera görüntüsü işletim sisteminin yerel barkod okuyucusu tarafından doğrudan cihaz üzerinde anlık işlenir; hiçbir fotoğraf veya video kaydı alınmaz ve iletilmez.</li>
-            <li><strong>Yerel Ağ İzni (iOS <code>NSLocalNetworkUsageDescription</code> ve Android Ağ Durumu):</strong> Mac bilgisayarınızı yerel Wi-Fi ağında Bonjour (mDNS) ile otomatik bulmak ve doğrudan düşük gecikmeli WebSocket bağlantısı kurmak için gereklidir.</li>
-            <li><strong>İnternet İzni:</strong> Yerel ağ bağlantısı ve isteğe bağlı olarak sunulan güvenli WAN tüneli üzerinden uzaktan erişim sağlamak için kullanılır.</li>
+            <li><strong>İsteğe Bağlı Giriş (Firebase Authentication):</strong> Hesap girişi yalnızca Desktop Remote Pro aboneliği ve WAN cihaz eşleştirmesi için gereklidir. Desteklenen yöntemler <strong>Google ile Giriş</strong> (Android/iOS) ve <strong>Sign in with Apple</strong>'dır (iOS). Firebase Authentication, yalnızca Pro oturumunuzu ve bağlı masaüstü cihazlarınızı doğrulamak için temel hesap kimliğini (UID ve e-posta/Apple gizli aktarım adresi) işler.</li>
+            <li><strong>Abonelikler (RevenueCat, Google Play Billing ve Apple StoreKit 2):</strong> Abonelik satın alımları ve <code>pro</code> yetki kontrolleri Google Play veya Apple App Store tarafından işlenir ve RevenueCat üzerinden doğrulanır. Ödeme kartı bilgileriniz geliştiriciye iletilmez ve saklanmaz.</li>
+            <li><strong>Uygulama İçi Hesap Silme:</strong> Hesabınızı istediğiniz zaman doğrudan uygulama içinden <strong>Ayarlar &rarr; Hesabı Sil</strong> adımıyla kalıcı olarak silebilirsiniz. Bu işlem tüm bağlı masaüstü relay belirteçlerini anında iptal eder (<code>DELETE /v1/account/devices</code>) ve Firebase Authentication hesabınızı siler. Ayrıca <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a> adresinden de silme talebinde bulunabilirsiniz.</li>
+        </ul>
+
+        <h2>4. Reklamlar ve Gizlilik Onayı (Google AdMob, UMP ve Apple ATT)</h2>
+        <ul>
+            <li><strong>Ücretsiz Katman Reklamları (Android ve iOS):</strong> LAN uzaktan kontrolünü ücretsiz sunabilmek için Android ve iOS uygulamaları yalnızca Bağlantı/Keşif ekranının alt alanında uyarlanabilir Google AdMob banner'ı ve sıklığı sınırlandırılmış oturum sonu geçiş reklamı gösterir (yalnızca en az 120 sn süren oturumlardan sonra ve 10 dakikalık bekleme süresiyle). <strong>Trackpad, Canlı Ekran Yansıtma, Medya/Klavye, Ayarlar ve Ödeme (Paywall) ekranlarında kesinlikle reklam gösterilmez.</strong> Pro aboneler için tüm reklamlar kapalıdır.</li>
+            <li><strong>Google UMP Onay Akışı:</strong> Reklamlar başlatılmadan önce gerekli bölgelerde (AEA, Birleşik Krallık ve ilgili ABD eyaletleri) Android ve iOS üzerinde Google User Messaging Platform (UMP) onay formu sunulur. Tercihlerinizi <strong>Ayarlar &rarr; Gizlilik Tercihleri</strong> bölümünden dilediğiniz zaman güncelleyebilirsiniz.</li>
+            <li><strong>Apple App Tracking Transparency (ATT &mdash; iOS):</strong> iOS 14.5+ ücretsiz katmanda, UMP onayı değerlendirildikten sonra daha ilgili reklamlar sunmak için cihaz Reklam Kimliği (IDFA) izni isteyen Apple standart ATT penceresi (<code>NSUserTrackingUsageDescription</code>) gösterilebilir. ATT iznini reddetmek hiçbir temel kontrol özelliğini kısıtlamaz; yalnızca kişiselleştirilmemiş/bağlamsal reklamlar görürsünüz.</li>
+            <li><strong>SDK Veri Toplama:</strong> Ücretsiz katmanda reklam etkinken Google AdMob, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a> uyarınca cihaz reklam kimliğini (Android Advertising ID veya iOS'ta yalnızca ATT izni verilirse IDFA), IP tabanlı yaklaşık konumu, reklam etkileşimini ve çökme/performans tanılama verilerini toplayabilir.</li>
+        </ul>
+
+        <h2>5. Cihaz İzinleri</h2>
+        <ul>
+            <li><strong>Kamera (Android Kamera / iOS <code>NSCameraUsageDescription</code>):</strong> Yalnızca bağlantı veya Device Link QR kodlarını cihaz üzerinde taramak için kullanılır. Fotoğraf veya video kaydedilmez ve gönderilmez.</li>
+            <li><strong>Yerel Ağ / mDNS (iOS <code>NSLocalNetworkUsageDescription</code> / Android Wi-Fi &amp; Multicast):</strong> Yerel Wi-Fi ağındaki Windows veya macOS bilgisayarınızı <code>_macremote._tcp.local.</code> üzerinden otomatik keşfetmek için gereklidir.</li>
+            <li><strong>App Tracking Transparency (iOS <code>NSUserTrackingUsageDescription</code> &mdash; Yalnızca Ücretsiz Katman):</strong> iOS'ta yalnızca ücretsiz katmanda reklam ilgililiği için isteğe bağlı sorulur; Desktop Remote Pro etkinken kesinlikle talep edilmez.</li>
+            <li><strong>İnternet ve Ağ Durumu:</strong> Yerel soket bağlantıları, isteğe bağlı Pro WAN Relay, abonelik doğrulaması ve ücretsiz katmandaki onay/reklam iletimi için kullanılır.</li>
         </ul>
 
         <div class="callout">
-            <strong>Asla talep edilmeyen izinler:</strong> Fotoğraf Galerisi, Rehber/Kişiler, Mikrofon, Konum/GPS ve harici dosya depolama izinleri hiçbir şekilde talep edilmez.
+            <strong>Asla Talep Edilmeyen İzinler:</strong> Desktop Remote; Rehber/Kişiler, Mikrofon, GPS/Hassas Konum, Arama Kayıtları, SMS veya Fotoğraf Galerisi izinlerini kesinlikle talep etmez.
         </div>
 
-        <h2>4. Ağ Güvenliği ve WAN Tünelleme</h2>
-        <p>Mac Remote varsayılan olarak yerel Wi-Fi ağınız (LAN) içerisinde çalışır; veriler yönlendiricinizden dışarı çıkmaz. Dışarıdayken uzaktan erişim için güvenli WAN tünelini kullandığınızda trafik şifreli uçtan uca tünel üzerinden iletilir. Aracı altyapı yalnızca paket iletimi sağlar, verinizi göremez, kaydedemez veya saklayamaz.</p>
+        <h2>6. Çocukların Gizliliği</h2>
+        <p>Desktop Remote, 13 yaşın (veya ilgili yargı alanındaki asgari yaş sınırının) altındaki çocuklara yönelik değildir ve çocuklardan bilerek kişisel veri toplamaz.</p>
 
-        <h2>5. Çocukların Gizliliği</h2>
-        <p>Mac Remote, 13 yaş altındaki çocuklar dahil olmak üzere hiçbir kimseden kişisel veri toplamaz. Uygulama tüm yaş grupları için tamamen güvenlidir.</p>
-
-        <h2>6. İletişim</h2>
-        <p>Gizlilik Politikası ile ilgili her türlü soru, geri bildirim veya görüşleriniz için bizimle iletişime geçebilirsiniz:</p>
+        <h2>7. İletişim</h2>
         <ul>
-            <li><strong>Geliştirici E-Posta:</strong> <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a></li>
+            <li><strong>Geliştirici:</strong> Ibrahim Temur</li>
+            <li><strong>E-Posta:</strong> <a href="mailto:ibrahimtemur847@gmail.com">ibrahimtemur847@gmail.com</a></li>
             <li><strong>Proje ve Dokümantasyon:</strong> <a href="https://github.com/ibrahimtemur/mac-remote-app" target="_blank" rel="noopener noreferrer">github.com/ibrahimtemur/mac-remote-app</a></li>
         </ul>
     </div>
 
     <footer>
-        &copy; 2026 Mac Remote &bull; Developed by Ibrahim Temur &bull; All rights reserved.
+        &copy; 2026 Desktop Remote &bull; Developed by Ibrahim Temur &bull; All rights reserved.
     </footer>
 </div>
 
@@ -288,12 +319,12 @@
         const buttons = document.querySelectorAll('.lang-btn');
         if (lang === 'en') {
             buttons[0].classList.add('active');
-            document.getElementById('main-title').innerText = 'Mac Remote Privacy Policy';
-            document.getElementById('date-label').innerText = 'Effective Date: September 18, 2026';
+            document.getElementById('main-title').innerText = 'Desktop Remote Privacy Policy';
+            document.getElementById('date-label').innerText = 'Effective Date: December 9, 2026 \u2022 Version 2.0.0';
         } else {
             buttons[1].classList.add('active');
-            document.getElementById('main-title').innerText = 'Mac Remote Gizlilik Politikası';
-            document.getElementById('date-label').innerText = 'Yürürlük Tarihi: 18 Eylül 2026';
+            document.getElementById('main-title').innerText = 'Desktop Remote Gizlilik Politikası';
+            document.getElementById('date-label').innerText = 'Yürürlük Tarihi: 9 Aralık 2026 \u2022 Sürüm 2.0.0';
         }
     }
 </script>

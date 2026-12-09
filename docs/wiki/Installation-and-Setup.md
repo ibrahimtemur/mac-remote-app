@@ -5,68 +5,57 @@
   <a href="Installation-and-Setup-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-This guide walks you through installing the macOS host server application, the iOS client (iPhone/iPad), and the Android mobile client, as well as pairing them for the first time.
+This guide walks you through installing the **Desktop Remote** server on **Windows 11** or **macOS**, installing the **iOS** and **Android** mobile clients, and pairing securely over TLS (`wss://`).
 
 ---
 
-## 1. macOS Server Installation
+## 1. Windows 11 Server Installation
 
-### Step A: Download & Install
-1. Head over to the [Mac Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
-2. Download the latest signed `MacRemote-v1.4.0.dmg` file.
-3. Open the `.dmg` file and drag **Mac Remote.app** into your `/Applications` folder.
-4. Launch **Mac Remote** from your Applications folder.
-
-### Step B: macOS Permissions (Crucial!)
-To simulate mouse movements, clicks, keystrokes, and stream screen frames, macOS requires two permissions:
-1. **Accessibility:**
-   - Open **System Settings > Privacy & Security > Accessibility**.
-   - Enable the toggle next to **Mac Remote**.
-2. **Screen Recording:**
-   - Under **System Settings > Privacy & Security > Screen Recording**, ensure **Mac Remote** is allowed to stream your display.
-3. Once enabled, the indicators in Mac Remote will turn green: `✓ Accessibility: Granted`.
+1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) (Store ID `9MWQBN375TSJ`), or download `DesktopRemote-Windows-v2.0.0.zip` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+2. Launch **Desktop Remote** and allow **Private** network access for TCP port `8765` when prompted by Windows Defender Firewall.
+3. Click **Start Server**.
+4. *(Note on UAC)*: Windows blocks synthetic input to elevated Administrator windows unless Desktop Remote is also launched with matching privileges.
 
 ---
 
-## 2. iOS Client Installation (iPhone & iPad)
+## 2. macOS Server Installation
 
-1. Download Mac Remote via the Apple **App Store** or **TestFlight**.
-2. Launch the app on your iPhone or iPad.
-3. If prompted, grant Local Network access so the app can automatically discover your Mac via Bonjour.
-
----
-
-## 3. Android Client Installation
-
-### Option 1: Google Play Store
-Download directly from Google Play for automatic updates and background optimization.
-
-### Option 2: Direct APK Download (GitHub Releases)
-1. On your Android device, download `MacRemote-Android-v1.4.0.apk` from [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
-2. Open the downloaded `.apk` and tap **Install** (allow "Install Unknown Apps" if prompted by your browser).
+1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+2. Open the `.dmg` and drag **Desktop Remote.app** into `/Applications`.
+3. Grant required permissions under **System Settings > Privacy & Security**:
+   - **Accessibility** → Enable **Desktop Remote** (required for cursor & keyboard events).
+   - **Screen Recording** → Enable **Desktop Remote** (required for live screen streaming).
+4. Launch **Desktop Remote** and click **Start Server**.
 
 ---
 
-## 4. Pairing for the First Time (Local Wi-Fi)
+## 3. Mobile Client Installation (iOS & Android)
+
+- **iOS / iPadOS:** Install **Desktop Remote** from the [App Store](https://apps.apple.com/tr/app/desktop-remote/id6812348430?l=tr) and allow **Local Network** access when prompted.
+- **Android:** Install **Desktop Remote** from [Google Play](https://play.google.com/store/apps/details?id=com.ibrahimtemur.macremote).
+
+---
+
+## 4. First-Time Pairing (Encrypted Local Wi-Fi)
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User
     participant Mobile as Mobile App (iOS / Android)
-    participant Mac as macOS Server (Port 8765)
-    
-    User->>Mac: Launch App & Click "Start Server"
-    Mac->>Mac: Display 4-digit PIN & Broadcast Bonjour (_macremote._tcp)
-    User->>Mobile: Launch App on same Wi-Fi
-    Mobile->>Mobile: Auto-discover Mac via Bonjour / mDNS
-    User->>Mobile: Tap Discovered Mac & Enter PIN
-    Mobile->>Mac: Connect & Authenticate Handshake
-    Mac-->>Mobile: Authentication Accepted
-    Mobile->>Mac: Send Gestures / Touch / Keyboard Events
-    Mac-->>Mobile: Stream JPEG Display Frames (Mirroring)
+    participant Host as Desktop Server (WSS Port 8765)
+
+    User->>Host: Launch Desktop Remote & Click "Start Server"
+    Host->>Host: Generate 6-Digit PIN & Broadcast mDNS (_macremote._tcp, proto=2, fp=...)
+    User->>Mobile: Open App on Same Wi-Fi (or Scan QR Code)
+    Mobile->>Mobile: Verify ECDSA P-256 SHA-256 Fingerprint (Pinning / TOFU)
+    User->>Mobile: Enter 6-Digit PIN
+    Mobile->>Host: wss:// Auth Handshake (Constant-Time PIN Check)
+    Host-->>Mobile: Authenticated (or Progressive Lockout After 5 Failures)
+    Mobile->>Host: Send Encrypted Touch / Keyboard / Media Events
+    Host-->>Mobile: Stream Live JPEG Screen Frames
 ```
 
-1. Click **Start Server** on Mac Remote on your Mac. A 4-digit PIN will appear.
-2. Open the mobile app on the same Wi-Fi network. Your Mac will appear automatically under **Discovered Macs**.
-3. Tap your Mac, enter the 4-digit PIN, and start controlling!
+1. Click **Start Server** on your Windows 11 or macOS computer. A random **6-digit PIN** and **QR code** (containing `wss://` URL and SHA-256 certificate fingerprint — never the PIN) will appear.
+2. On mobile, tap your discovered computer (or scan the QR code). If connecting by manual IP, confirm the **TOFU** TLS fingerprint matching your desktop panel.
+3. Enter the **6-digit PIN** and start controlling.
