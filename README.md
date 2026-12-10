@@ -144,8 +144,8 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 ## 📥 Installation
 
 ### 🪟 Windows (Server)
-1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download `DesktopRemote-Windows-v2.0.0.zip` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
-2. Launch **Desktop Remote** (when prompted by Windows Firewall, allow **Private** networks for TCP port `8765`).
+1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download and run the `DesktopRemote-Windows-v2.0.0-Setup.exe` installer from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
+2. Launch **Desktop Remote** from the Start Menu (when prompted by Windows Firewall, allow **Private** networks for TCP port `8765`).
 3. Click **Start Server** and pair using the QR code or 6-digit PIN.
 
 ### 🍏 macOS (Server)

@@ -144,8 +144,8 @@
 ## 📥 Kurulum
 
 ### 🪟 Windows (Sunucu)
-1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin veya [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından taşınabilir `DesktopRemote-Windows-v2.0.0.zip` arşivini indirin.
-2. **Desktop Remote**'u başlatın; Windows Güvenlik Duvarı sorarsa TCP `8765` portu için **Özel (Private)** ağlara izin verin.
+1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin veya [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından `DesktopRemote-Windows-v2.0.0-Setup.exe` kurulum sihirbazını indirip çalıştırın.
+2. Başlat Menüsü'nden **Desktop Remote**'u başlatın; Windows Güvenlik Duvarı sorarsa TCP `8765` portu için **Özel (Private)** ağlara izin verin.
 3. **Sunucuyu Başlat**'a tıklayın ve QR kod veya 6 haneli PIN ile bağlanın.
 
 ### 🍏 macOS (Sunucu)
