@@ -9,7 +9,7 @@
   <a href="README.tr.md"><img src="https://flagcdn.com/w20/tr.png" width="20" alt="TR"> <b>Türkçe</b></a>
 </p>
 
-[![Sürüm](https://img.shields.io/badge/Sürüm-v2.0.0-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
+[![Sürüm](https://img.shields.io/badge/Sürüm-v2.0.3-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Wiki Dokümantasyonu](https://img.shields.io/badge/Dokümantasyon-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
@@ -94,7 +94,7 @@
 
 - 🖥️ **Çapraz Platform Masaüstü Sunucu (Windows & macOS):**
   - **Windows:** `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` çoklu monitör desteği, UTF-16LE `KEYEVENTF_UNICODE` yazımı (Türkçe karakterler ve emojiler), UAC uyarısı ve Microsoft Store MSIX + taşınabilir ZIP dağıtımıyla saf Win32 `SendInput` altyapısı.
-  - **macOS:** Yerel CoreGraphics (`Quartz`) imleç, kaydırma, sürükleme ve medya olayları; Developer ID imzalı, Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.0.dmg`) ve temiz mDNS kapanışı.
+  - **macOS:** Yerel CoreGraphics (`Quartz`) imleç, kaydırma, sürükleme ve medya olayları; Developer ID imzalı, Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.3.dmg`) ve temiz mDNS kapanışı.
 - 🖱️ **Donanım Düzeyinde Trackpad & Aç/Kapa 16:9 Canlı Önizleme:**
   - 1 parmakla alt piksel hassasiyetinde imleç hareketi, 1 parmak dokunma (sol tık), uzun basma veya 2 parmak dokunma (sağ tık), 2 parmakla akıcı dikey/yatay kaydırma ve **"Metin Seç"** sürükleme modu.
   - Trackpad üstünde açılıp kapanabilen 16:9 canlı ekran önizlemesi ve akıllı bant genişliği kontrolü (`set_stream`).
@@ -144,12 +144,12 @@
 ## 📥 Kurulum
 
 ### 🪟 Windows (Sunucu)
-1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin veya [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından `DesktopRemote-Windows-v2.0.0-Setup.exe` kurulum sihirbazını indirip çalıştırın.
+1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin veya [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından `DesktopRemote-Windows-v2.0.3-Setup.exe` kurulum sihirbazını indirip çalıştırın.
 2. Başlat Menüsü'nden **Desktop Remote**'u başlatın; Windows Güvenlik Duvarı sorarsa TCP `8765` portu için **Özel (Private)** ağlara izin verin.
 3. **Sunucuyu Başlat**'a tıklayın ve QR kod veya 6 haneli PIN ile bağlanın.
 
-### 🍏 macOS (Sunucu)
-1. [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından Developer ID imzalı ve Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` dosyasını indirip **Desktop Remote.app** uygulamasını `/Applications` klasörüne sürükleyin.
+### 🍏 macOS (Sunucu, Apple Silicon)
+1. [Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından Developer ID imzalı ve Apple Notarized `DesktopRemote-macOS-v2.0.3.dmg` dosyasını indirip **Desktop Remote.app** uygulamasını `/Applications` klasörüne sürükleyin.
 2. **Sistem Ayarları > Gizlilik ve Güvenlik** altından **Erişilebilirlik** ve **Ekran Kaydı** izinlerini verin.
 3. **Desktop Remote** uygulamasını açın, **Sunucuyu Başlat** butonuna tıklayın ve mobil cihazınızdan QR kodu taratın veya 6 haneli PIN'i girin.
 
@@ -186,5 +186,5 @@ Bu proje **MIT Lisansı** ile lisanslanmıştır — detaylar için [LICENSE](LI
 ---
 
 <div align="center">
-  <sub>Desktop Remote v2.0.0 • Windows, macOS, iOS, iPadOS ve Android için <b>Ibrahim Temur</b> tarafından geliştirildi.</sub>
+  <sub>Desktop Remote v2.0.3 • Windows, macOS, iOS, iPadOS ve Android için <b>Ibrahim Temur</b> tarafından geliştirildi.</sub>
 </div>

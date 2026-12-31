@@ -11,16 +11,16 @@ This guide walks you through installing the **Desktop Remote** server on **Windo
 
 ## 1. Windows Server Installation
 
-1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) (Store ID `9MWQBN375TSJ`), or download `DesktopRemote-Windows-v2.0.0.zip` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) (Store ID `9MWQBN375TSJ`), or download `DesktopRemote-Windows-v2.0.3-Setup.exe` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
 2. Launch **Desktop Remote** and allow **Private** network access for TCP port `8765` when prompted by Windows Defender Firewall.
 3. Click **Start Server**.
 4. *(Note on UAC)*: Windows blocks synthetic input to elevated Administrator windows unless Desktop Remote is also launched with matching privileges.
 
 ---
 
-## 2. macOS Server Installation
+## 2. macOS Server Installation (Apple Silicon)
 
-1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.3.dmg` from [Desktop Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
 2. Open the `.dmg` and drag **Desktop Remote.app** into `/Applications`.
 3. Grant required permissions under **System Settings > Privacy & Security**:
    - **Accessibility** → Enable **Desktop Remote** (required for cursor & keyboard events).

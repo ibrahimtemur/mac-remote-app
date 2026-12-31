@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.0.3] - 2026-12-31
+
+- Added desktop update checks for macOS and Windows. Microsoft Store installations open the Store listing.
+- Improved pairing input handling and reduced identifying information in connection logs.
+- The macOS disk image targets Apple Silicon. Windows setup targets x64.
+
 ## [2.0.0] - 2026-12-10
 
 ### Added

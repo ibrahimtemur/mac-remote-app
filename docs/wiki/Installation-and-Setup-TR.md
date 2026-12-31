@@ -11,16 +11,16 @@ Bu rehber; **Windows** veya **macOS** üzerine **Desktop Remote** sunucusunu kur
 
 ## 1. Windows Sunucu Kurulumu
 
-1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin (Store ID `9MWQBN375TSJ`) veya [Desktop Remote Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından taşınabilir `DesktopRemote-Windows-v2.0.0.zip` arşivini indirin.
+1. [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ) üzerinden **Desktop Remote**'u yükleyin (Store ID `9MWQBN375TSJ`) veya [Desktop Remote Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından taşınabilir `DesktopRemote-Windows-v2.0.3-Setup.exe` arşivini indirin.
 2. **Desktop Remote**'u başlatın; Windows Defender Güvenlik Duvarı TCP `8765` portu için izin isterse **Özel (Private)** ağlara izin verin.
 3. **Sunucuyu Başlat** butonuna tıklayın.
 4. *(UAC Notu)*: Windows güvenlik mimarisi (UIPI), yönetici olarak açılan pencerelere standart kullanıcının girdi göndermesini engeller; böyle bir pencereyi yönetmek için sunucuyu da yönetici olarak başlatabilirsiniz.
 
 ---
 
-## 2. macOS Sunucu Kurulumu
+## 2. macOS Sunucu Kurulumu (Apple Silicon)
 
-1. [Desktop Remote Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından Developer ID imzalı ve Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` dosyasını indirin.
+1. [Desktop Remote Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasından Developer ID imzalı ve Apple Notarized `DesktopRemote-macOS-v2.0.3.dmg` dosyasını indirin.
 2. `.dmg` dosyasını açıp **Desktop Remote.app** uygulamasını `/Applications` klasörüne sürükleyin.
 3. **Sistem Ayarları > Gizlilik ve Güvenlik** altından şu iki izni verin:
    - **Erişilebilirlik (Accessibility)** → **Desktop Remote** iznini açın.

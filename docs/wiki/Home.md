@@ -33,7 +33,7 @@
 ---
 
 ## 📱 Supported Platforms
-- **Windows Host:** Windows 10/11 (x64) via `DesktopRemote-Setup-2.0.0.exe` or portable `.zip`.
-- **macOS Host:** macOS Monterey (12.0)+ (Apple Silicon & Intel) via `DesktopRemote-v2.0.0.dmg` or App Store `.pkg`.
+- **Windows Host:** Windows 10/11 (x64) via `DesktopRemote-Windows-v2.0.3-Setup.exe`.
+- **macOS Host:** Apple Silicon • `DesktopRemote-macOS-v2.0.3.dmg`
 - **iOS Client:** iOS / iPadOS 16.0+ (SwiftUI).
 - **Android Client:** Android 8.0 (API 26) through Android 16 (API 36+).

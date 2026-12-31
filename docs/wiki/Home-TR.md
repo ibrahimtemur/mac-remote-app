@@ -33,7 +33,7 @@
 ---
 
 ## 📱 Desteklenen Platformlar
-- **Windows Sunucu:** Windows 10/11 (x64) — `DesktopRemote-Setup-2.0.0.exe` kurulum paketi veya taşınabilir `.zip`.
-- **macOS Sunucu:** macOS Monterey (12.0)+ (Apple Silicon & Intel) — `DesktopRemote-v2.0.0.dmg` veya App Store `.pkg`.
+- **Windows Sunucu:** Windows 10/11 (x64) — `DesktopRemote-Windows-v2.0.3-Setup.exe` kurulum paketi.
+- **macOS Sunucu:** Apple Silicon • `DesktopRemote-macOS-v2.0.3.dmg`
 - **iOS İstemci:** iOS / iPadOS 16.0+ (SwiftUI).
 - **Android İstemci:** Android 8.0 (API 26) – Android 16 (API 36+).

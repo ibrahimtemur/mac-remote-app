@@ -9,7 +9,7 @@
   <a href="README.tr.md"><img src="https://flagcdn.com/w20/tr.png" width="20" alt="TR"> <b>Türkçe</b></a>
 </p>
 
-[![Release](https://img.shields.io/badge/Release-v2.0.0-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v2.0.3-0a84ff?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20iOS%20%26%20iPadOS%20%7C%20Android-15151b?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app)
 [![Documentation Wiki](https://img.shields.io/badge/Documentation-Wiki-orange?style=for-the-badge)](https://github.com/ibrahimtemur/mac-remote-app/wiki)
@@ -94,7 +94,7 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 
 - 🖥️ **Cross-Platform Desktop Host (Windows & macOS):**
   - **Windows:** Pure Win32 `SendInput` backend with `SetProcessDpiAwareness(2)`, `MOUSEEVENTF_VIRTUALDESK` multi-monitor support, UTF-16LE `KEYEVENTF_UNICODE` typing (Turkish characters & emojis), UAC awareness, and Microsoft Store MSIX + portable ZIP distribution.
-  - **macOS:** Native CoreGraphics (`Quartz`) hardware-level cursor, scroll, drag, and media event injection, distributed as a Developer ID signed & Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.0.dmg`) with clean mDNS shutdown cleanup.
+  - **macOS:** Native CoreGraphics (`Quartz`) hardware-level cursor, scroll, drag, and media event injection, distributed as a Developer ID signed & Apple Notarized `.dmg` (`DesktopRemote-macOS-v2.0.3.dmg`) with clean mDNS shutdown cleanup.
 - 🖱️ **Hardware-Level Trackpad & Toggleable 16:9 Live Preview:**
   - 1-finger move (sub-pixel precision), 1-finger tap (left click), 1-finger long press / 2-finger tap (right click), smooth 2-finger vertical & horizontal scrolling, and **"Select Text"** drag mode.
   - Built-in toggleable 16:9 live screen preview directly above the trackpad using bandwidth-aware `set_stream` control.
@@ -144,12 +144,12 @@ Turn your **iPhone, iPad, or Android** device into a high-precision, hardware-le
 ## 📥 Installation
 
 ### 🪟 Windows (Server)
-1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download and run the `DesktopRemote-Windows-v2.0.0-Setup.exe` installer from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
+1. Install **Desktop Remote** from the [Microsoft Store](https://apps.microsoft.com/detail/9MWQBN375TSJ), or download and run the `DesktopRemote-Windows-v2.0.3-Setup.exe` installer from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
 2. Launch **Desktop Remote** from the Start Menu (when prompted by Windows Firewall, allow **Private** networks for TCP port `8765`).
 3. Click **Start Server** and pair using the QR code or 6-digit PIN.
 
-### 🍏 macOS (Server)
-1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.0.dmg` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page and drag **Desktop Remote.app** into `/Applications`.
+### 🍏 macOS (Server, Apple Silicon)
+1. Download the Developer ID signed & Apple Notarized `DesktopRemote-macOS-v2.0.3.dmg` from the [Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page and drag **Desktop Remote.app** into `/Applications`.
 2. Grant **Accessibility** and **Screen Recording** permissions under **System Settings > Privacy & Security**.
 3. Open **Desktop Remote**, click **Start Server**, and scan the QR code or enter the 6-digit PIN from your mobile device.
 
@@ -186,5 +186,5 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ---
 
 <div align="center">
-  <sub>Desktop Remote v2.0.0 • Developed by <b>Ibrahim Temur</b> for Windows, macOS, iOS, iPadOS, and Android.</sub>
+  <sub>Desktop Remote v2.0.3 • Developed by <b>Ibrahim Temur</b> for Windows, macOS, iOS, iPadOS, and Android.</sub>
 </div>
